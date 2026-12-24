@@ -49,10 +49,10 @@ IMUはM5Unifiedの変換後座標（画面正面から見て +X 右、+Y 上、+
 ## 必要なもの
 
 - M5Stack CoreP4X（ESP32-P4 rev v3.x で確認済みの構成）
-- ESP-IDF **v5.5.7**（5.5.4以降。5.5.1はESP32-P4 rev3非対応で起動しません）
+- ESP-IDF **v5.5.4以降**（v5.5.7で開発。v5.5.4でもビルドできることを確認。5.5.1はESP32-P4 rev3非対応で起動しません）
 - [ShapoGFX](https://github.com/shapoco/shapo-gfx) 1.27.0以降
   （環境変数 `SHAPOGFX_PATH` にクローンのパスを指定）
-- M5GFX / M5Unified 0.3.1（`components/board/idf_component.yml` で固定）
+- M5GFX / M5Unified 0.3.1（`m5corep4x/components/board/idf_component.yml` で固定）
 - モデル再生成時のみ: Blender、gltf2cppのPython依存
   （`pip install -r $SHAPOGFX_PATH/bin/requirements.txt`）
 
@@ -60,18 +60,13 @@ IMUはM5Unifiedの変換後座標（画面正面から見て +X 右、+Y 上、+
 
 ```sh
 export SHAPOGFX_PATH=/path/to/shapo-gfx
-export IDF_PATH=$HOME/esp/esp-idf-5.5.7   # 省略時は ~/esp/esp-idf
-./build.sh                                # ファームウェアのビルド
-./run.sh [PORT]                           # ビルドして書き込み
-./monitor.sh [PORT]                       # シリアルログ
+export IDF_PATH=/path/to/esp-idf          # 省略時は ~/esp/esp-idf
+m5corep4x/build.sh                        # ファームウェアのビルド
+m5corep4x/run.sh [PORT]                   # ビルドして書き込み
+m5corep4x/monitor.sh [PORT]               # シリアルログ
 ```
 
-`dist/` にある merged バイナリをそのまま書き込む場合は:
-
-```sh
-esptool.py --chip esp32p4 -p <PORT> write_flash 0x0 \
-  dist/christmas-vignette-v1-merged.bin
-```
+ビルド済みバイナリは同梱していません。
 
 ## ホストプレビュー
 
@@ -121,13 +116,11 @@ IMU値と視点座標がログに出ます。`board: ... fps` と合わせて
 | `app/christmas.cpp` | アプリ本体（姿勢推定・投影・雪・イルミネーション） |
 | `app/model/diorama_model.hpp` | gltf2cpp生成のジオラマモデル（手で編集しない） |
 | `assets/make_diorama_blender.py` | Blenderでジオラマを生成するスクリプト |
-| `assets/diorama.blend` / `assets/diorama.glb` | 生成されたモデル |
-| `assets/textures/*.png` | 生成テクスチャ（レンガ・屋根・雪・木・葉・窓） |
-| `assets/gen_model.sh` | モデル再生成（Blender → gltf2cpp） |
-| `components/board/` | CoreP4Xのボード層（パネル・タッチ・IMU・フレームループ） |
-| `host/` | PCプレビュー |
+| `make_models.sh` | モデル再生成（Blender → gltf2cpp）。途中の `diorama.blend`、`diorama.glb`、`textures/*.png` は `assets/out/` に出力（git管理外） |
+| `m5corep4x/` | CoreP4X用のESP-IDFプロジェクト（`config.hpp`、`sdkconfig.defaults`、スクリプト） |
+| `m5corep4x/components/board/` | CoreP4Xのボード層（パネル・タッチ・IMU・フレームループ） |
+| `host/`、`preview.sh` | PCプレビュー |
 | `previews/` | プレビュー画像（正面・傾け・雪アニメーション） |
-| `dist/` | 書き込み用mergedバイナリ |
 
 モデルは素材ごとに結合した約6,400三角形（表示時は約2,800三角形）、
 テクスチャは128〜256pxです。雪・イルミネーション・窓のグロー・煙は

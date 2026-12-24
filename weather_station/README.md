@@ -6,8 +6,9 @@
 > 消滅）。v2 は ESP-IDF v5.5.7 + `CONFIG_ESP32P4_REV_MIN_300=y`
 > （対応 v3.0〜v3.99）で再ビルドし、パーティションテーブルを
 > 0x9000 へ移動、C6 未装着時の ESP-Hosted 自動再起動を無効化、
-> Wi-Fi 初期化を遅延・非致命化しています。v1 のバイナリは使わないで
-> ください。
+> Wi-Fi 初期化を遅延・非致命化しています。
+> その後、このリポジトリに移す際に ESP-IDF v5.5.4 でもビルドできるように
+> し、内蔵 RAM の不足で画面が出ない問題などを修正しました。
 
 M5Stack CoreP4X（ESP32-P4 / 480×480 MIPI-DSI タッチパネル / 16MB Flash /
 32MB PSRAM）で動く、[ShapoGFX](https://github.com/shapoco/shapo-gfx) 製の
@@ -44,36 +45,12 @@ ESP-Hosted 経由）が必要です。本ファームウェアは両対応です
 
 ## 書き込み方法
 
-`dist/` に書き込み用バイナリがあります。
-
-- `fukuoka-weather-v2-merged.bin` … **これ 1 つで OK**。オフセット `0x0` に
-  書き込む工場出荷イメージ（bootloader + パーティションテーブル + アプリ）。
-- 個別ファイルも同梱: `bootloader-v2.bin`（0x2000）、
-  `partition-table-v2.bin`（**0x9000**。v1 の 0x8000 から変更）、
-  `fukuoka-weather-v2.bin`（アプリ単体、0x10000）。
-- `SHA256SUMS.txt` に各ファイルのサイズと SHA-256。
-
-```sh
-pip install esptool
-# merged イメージ（推奨）。flash_mode/size/freq はイメージ内ヘッダ済み
-# （dio / 16MB / 80m）なので追加指定は不要です。qio 等で上書きしないで
-# ください。
-esptool.py --chip esp32p4 -p <PORT> write_flash 0x0 dist/fukuoka-weather-v2-merged.bin
-# 個別に書く場合（ビルド生成の flasher_args と同じ指定）
-esptool.py --chip esp32p4 -p <PORT> write_flash \
-  --flash_mode dio --flash_size 16MB --flash_freq 80m \
-  0x2000 dist/bootloader-v2.bin 0x9000 dist/partition-table-v2.bin \
-  0x10000 dist/fukuoka-weather-v2.bin
-```
+ビルド済みバイナリは同梱していません。[ビルド方法](#ビルド方法)の準備をして、
+`m5corep4x/run.sh [PORT]` でビルドと書き込みを行います。
 
 ポートは USB-C（Debug / USB Device 側）を接続して現れるシリアルポートです
 （Linux: `/dev/ttyACM0`、macOS: `/dev/cu.usbmodem*`、Windows: `COMx`）。
-v1 からの書き換えでは NVS 位置も変わるため、Wi-Fi 設定は引き継がれません
-（有線 LAN は設定不要のままです）。完全に初期化したい場合は
-`esptool.py --chip esp32p4 -p <PORT> erase_flash` してから書き込んでください。
-
-> 注意: パーティション構成はカスタム（factory 6MB）です。merged イメージ
-> での書き込みを推奨します。
+パーティション構成はカスタム（テーブルは 0x9000、factory 6MB）です。
 
 ### 書き込み後にポートが見えない場合
 
@@ -97,10 +74,12 @@ v1 からの書き換えでは NVS 位置も変わるため、Wi-Fi 設定は引
   - `blades N|auto` … 草の本数を固定/自動調整
   - `ui 0|1|2`、`stats`、`wifi <SSID> <パスワード>`、`wifi-clear`、`net`
 
-## 性能の見積もり（20fps 目標）
+## 性能（20fps 目標）
 
-実機が無い環境で開発したため、**実機 fps は未実測**です。根拠は
-sgfx-examples の CoreP4X 実測値（2026-12-19）です。
+実機での実測値（2026-12-24、ESP-IDF 5.5.4、天気コード 2）は、起動直後が
+約 6 fps、草の本数が 846 本まで自動で減った後（約 40 秒後）が約 12.4 fps で、
+目標の 20 fps には届いていません。以下は実機が無い環境で開発したときの
+見積もりです。根拠は sgfx-examples の CoreP4X 実測値（2026-12-19）です。
 
 | 対象 | 実測 fps | 備考 |
 |---|---|---|
@@ -114,7 +93,7 @@ sgfx-examples の CoreP4X 実測値（2026-12-19）です。
 （`hooks.present`）です。grassland3d の重い場面（24fps）より描画負荷は
 明確に軽いため 20fps 以上が見込めますが、保証ではありません。
 保険として、実測 fps が 26 を下回ると草の本数を自動で減らし
-（最小 900 本）、44 を超えると増やす適応制御を入れています。
+（900 本を下回るまで）、44 を超えると増やす適応制御を入れています。
 シリアルログの `weather: ... fps, blades ..., triangles ...` で
 実機の値を確認できます。`blades 1200` のように固定もできます。
 
@@ -123,7 +102,7 @@ sgfx-examples の CoreP4X 実測値（2026-12-19）です。
 
 ## ビルド方法
 
-ESP-IDF **5.5.4 以降**（v2 は v5.5.7 でビルド。5.5.1 は ESP32-P4
+ESP-IDF **5.5.4 以降**（v5.5.4 で動作確認。5.5.1 は ESP32-P4
 リビジョン v3.x 非対応で、起動しないイメージになります）と
 ShapoGFX のクローンが必要です。
 
@@ -131,27 +110,27 @@ ShapoGFX のクローンが必要です。
 git clone https://github.com/shapoco/shapo-gfx.git
 export SHAPOGFX_PATH=$PWD/shapo-gfx
 # ESP-IDF 5.5 を ~/esp/esp-idf に用意（または IDF_PATH を設定）
-./build.sh        # ファームウェアをビルド
-./run.sh [PORT]   # ビルドして書き込み
-./monitor.sh [PORT]
+m5corep4x/build.sh             # ファームウェアをビルド
+m5corep4x/run.sh [PORT]        # ビルドして書き込み
+m5corep4x/monitor.sh [PORT]    # シリアルログとコマンド入力
 ./preview.sh -t 3 -c 2026-12-19T11:00 out.png   # PC プレビュー（PNG）
 ./preview.sh -w 63 -c 2026-12-19T14:00 rain.png # -w は天気コード
+make -C web serve   # ブラウザ版（要 Emscripten）: http://localhost:8000/
 ```
 
 初回ビルド時に ESP Component Registry から M5GFX / M5Unified（0.3.1 固定）と
 esp_wifi_remote 1.4.0 / esp_hosted 2.12.9（M5Stack 工場デモと同版）を取得
-します。日本語フォントは生成済みヘッダ（`app/gen/font_jp.hpp`）を同梱して
-いるので通常は再生成不要です。再生成は `assets/make_font.sh`
+します。日本語フォントは生成済みヘッダ（`app/model/font_jp.hpp`）を同梱して
+いるので通常は再生成不要です。再生成は `./make_models.sh`
 （Noto Sans CJK JP Bold サブセット、SIL OFL 1.1）。
 
 > **ツールチェーン注意**: ESP-IDF 5.5.1 では (1) ESP32-P4 リビジョン
 > v3.x 対応が無く CoreP4X（v3.2）で起動しないイメージになる、
 > (2) 同梱 riscv32-esp-elf（esp-14.2.0_20241119）が ShapoGFX の PIE
 > 行カーネルをアセンブルできない、(3) CPU 400MHz / PSRAM 200MHz の
-> 設定が効かない、という問題があります。v2 の `dist/` バイナリは
-> ESP-IDF v5.5.7（同梱ツールチェーン esp-14.2.0_20260121、PIE 有効、
-> CPU 400MHz、PSRAM 200MHz）でビルドしています。ビルド後は生成
-> `sdkconfig` に `CONFIG_ESP32P4_REV_MIN_FULL=300` /
+> 設定が効かない、という問題があります。ESP-IDF v5.5.4 以降
+> （同梱ツールチェーン esp-14.2.0_20260121）を使ってください。ビルド後は
+> 生成 `m5corep4x/sdkconfig` に `CONFIG_ESP32P4_REV_MIN_FULL=300` /
 > `CONFIG_ESP32P4_REV_MAX_FULL=399` があることを必ず確認してください。
 
 ## 構成
@@ -160,23 +139,24 @@ esp_wifi_remote 1.4.0 / esp_hosted 2.12.9（M5Stack 工場デモと同版）を�
 |---|---|
 | `app/app.cpp` | 前面 UI（天気表示・アイコン・タップ・コマンド） |
 | `app/scene.cpp` | 背景 3D（空・丘・草・雲・降水・適応品質） |
-| `app/gen/font_jp.hpp` | 生成済み日本語フォント（16/20/24/28px + 数字 64px） |
-| `main/network.cpp` | Ethernet / C6 Wi-Fi / 設定ポータル / SNTP / Open-Meteo |
-| `components/board/` | sgfx-examples starter のボード層（パネル出力・タッチ） |
-| `host/` | PC プレビュー（サンプル天気入り） |
-| `dist/` | 書き込み用バイナリ + SHA256 |
+| `app/model/font_jp.hpp` | 生成済み日本語フォント（16/20/24/28px + 数字 64px） |
+| `assets/` | 日本語フォントのサブセットとライセンス |
+| `make_models.sh` | フォントヘッダの再生成 |
+| `m5corep4x/` | CoreP4X 用の ESP-IDF プロジェクト（`config.hpp`、`sdkconfig.defaults`、スクリプト） |
+| `m5corep4x/main/network.cpp` | Ethernet / C6 Wi-Fi / 設定ポータル / SNTP / Open-Meteo |
+| `m5corep4x/components/board/` | sgfx-examples starter のボード層（パネル出力・タッチ） |
+| `host/`、`preview.sh` | PC プレビュー（サンプル天気入り） |
+| `web/` | ブラウザ版 |
 | `previews/*.png` | プレビュー画像（昼/夕/夜/雨/雪/霧/雷/オフライン/アニメーション） |
 
 ## 既知の制限・未検証事項
 
-- **実機未検証**: 開発環境に CoreP4X 実機が無いため、表示・Ethernet・
-  C6 Wi-Fi・ポータルはビルド確認（v2 アプリ 1,612,592 バイト、6MB
-  パーティションの 74% 空き、イメージヘッダの対応リビジョン
-  v3.0〜v3.99 を確認済み）とホストプレビューまでです。特に
-  ESP-Hosted の初期化（C6 未装着時の失敗の仕方）、AP/STA モード切替、
-  Ethernet PHY の電源投入（M5Unified 初期化に依存）は実機確認が必要です。
-  v2 では C6 未装着でも再起動ループしないよう ESP-Hosted の自動再起動を
-  無効化し、Wi-Fi 初期化を起動 8 秒後の別タスクに遅延しています。
+- **Wi-Fi は実機未検証**: 実機（ESP-IDF 5.5.4 でビルド）では起動、Ethernet での
+  天気取得、シリアルコマンド、C6 未装着時に再起動せず動作を続けることを
+  確認しました。C6 モジュールを使う Wi-Fi 接続、設定用 AP とポータルは
+  未確認です。C6 未装着でも画面や Ethernet を妨げないよう、Wi-Fi 初期化は
+  起動 8 秒後に別タスクで行います。このとき `sdmmc_card_init failed` が
+  並びますが、未装着時の正常な動きです。
 - C6 モジュールのスレーブファームウェア版数がホスト（esp_hosted 2.12.9）
   と合わない場合、Wi-Fi が初期化できないことがあります。その場合も
   有線 LAN は使えます。
@@ -192,6 +172,7 @@ esp_wifi_remote 1.4.0 / esp_hosted 2.12.9（M5Stack 工場デモと同版）を�
 - M5GFX / M5Unified: M5Stack（MIT）。
 - ESP-IDF / esp_hosted / esp_wifi_remote: Espressif（Apache-2.0）。
 - フォント: Noto Sans CJK JP Bold（SIL OFL 1.1）のサブセットから生成。
+  ライセンス文は [assets/NotoSansCJKjp-OFL.txt](assets/NotoSansCJKjp-OFL.txt)。
 - 天気データ: Open-Meteo（CC BY 4.0）。
 - CoreP4X のピン配置は M5Stack 公式ドキュメントと工場デモ
   （M5CoreP4X-UserDemo）のピンマップに基づきます。
