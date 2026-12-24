@@ -1,0 +1,9 @@
+dependencies:
+  # Wi-Fi through the optional Stamp-AddOn C6 module (ESP32-C6) over
+  # SDIO: esp_wifi_remote + ESP-Hosted provide the standard esp_wifi API
+  # on the radio-less ESP32-P4. Pinned to the versions M5Stack's
+  # CoreP4X factory demo uses, so the host matches the C6 slave
+  # firmware the module ships with.
+  espressif/esp_wifi_remote: "1.4.0"
+  espressif/esp_hosted: "2.12.9"
+  idf: ">=5.5"

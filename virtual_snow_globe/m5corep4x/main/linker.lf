@@ -1,0 +1,17 @@
+# The rasterizer and the application's vertex shaders in internal
+# RAM (IRAM), out of the PSRAM XIP path: code, model data and
+# textures otherwise compete for the 256 KB L2 cache, and the span
+# loops run per pixel. Only the .text of these two objects moves
+# (about 50 KB + 12 KB); the model data stays in PSRAM. Internal
+# RAM budget: measured 229 KB free after setup with
+# 20-row strips; 40-row strips take 115 KB more and this placement
+# about 62 KB, leaving roughly 50 KB. If a future change grows
+# either, drop the strip height first.
+[mapping:christmas]
+archive: libmain.a
+entries:
+    christmas (noflash_text)
+[mapping:shapogfx3d]
+archive: libshapo-gfx.a
+entries:
+    gfx3d (noflash_text)

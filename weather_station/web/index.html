@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@NAME@</title>
+<style>
+  body { margin: 0; background: #181a1f; color: #c8ccd4; font-family: sans-serif; }
+  .page { max-width: 960px; margin: 0 auto; padding: 12px; }
+  canvas { display: block; width: 100%; height: auto; margin: 0 auto; image-rendering: pixelated;
+           touch-action: none; background: #000; }
+  #status, #fps { font-size: 13px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+<canvas id="screen"></canvas>
+<div id="fps"></div>
+<div id="status">Loading...</div>
+</div>
+<script src="viewer.js"></script>
+<script>
+  startDemoViewer({ wasm: '@NAME@.wasm', screenQuery: true, pointer: true, keys: true });
+</script>
+</body>
+</html>

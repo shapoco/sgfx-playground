@@ -1,0 +1,102 @@
+# M5Stack CoreP4X (ESP32-P4, 16 MB flash, 32 MB PSRAM).
+# After changing this file delete sdkconfig, or the change is not seen.
+CONFIG_IDF_TARGET="esp32p4"
+# The CoreP4X carries ESP32-P4 silicon revision v3.x (v3.2 seen in the
+# field; the factory demo sets the same). This needs ESP-IDF >= 5.5.4:
+# 5.5.1 has no rev3 support, silently drops this line, and produces a
+# rev<=1.99 image whose bootloader the ROM refuses on a v3.x chip
+# (black screen, no USB serial). Verify after building that the
+# generated sdkconfig has CONFIG_ESP32P4_REV_MIN_FULL=300.
+CONFIG_ESP32P4_REV_MIN_300=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_400=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# The CoreP4X brings out USB-C only; the generic target would use UART0
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Code and constants are read from flash through the cache: QIO at 80 MHz
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# The panel framebuffer and whatever the application puts there live in
+# PSRAM; the code runs from PSRAM too (faster than flash)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+# Mallocs over 1 KB prefer PSRAM: ESP-Hosted, lwIP and TLS share the internal
+# RAM with the strip buffers
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
+# Keep the LP SRAM (0x5010xxxx) out of the heap: ShapoGFX's SIMD kernels fault
+# on a task stack that lands there
+CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP=n
+
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+
+# Reaches the whole tree: the frame time is spent in ShapoGFX's rasterizer
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# app::setup() and app::update() run on the main task
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=24576
+
+# The cores that draw do not yield for long, so the watchdog would fire on
+# whichever one the idle task never reaches
+CONFIG_ESP_TASK_WDT_INIT=n
+
+# Room for the application's pictures next to M5Unified (1.5 MB app partition;
+# a custom partition table gives more of the 16 MB flash)
+
+# ShapoGFX: the strips are RGB565_SWAPPED (the byte order the panel takes);
+# the pixel formats nothing draws into come out. Keep these in step with
+# ../host/CMakeLists.txt, which builds the preview with the same options.
+CONFIG_SHAPOGFX_FORMAT_GRAY1=n
+CONFIG_SHAPOGFX_FORMAT_RGB444=n
+# Note: the PIE row kernels need a riscv32-esp-elf binutils newer than the
+# esp-14.2.0_20241119 shipped with ESP-IDF 5.5.1 (it rejects the
+# vldbc.16.ip offset of 2); the toolchain bundled with ESP-IDF >= 5.5.4
+# (esp-14.2.0_20260121) assembles them. With an older toolchain, add
+# CONFIG_SHAPOGFX_PIE=n here to use the portable code.
+
+# Custom partition table: 6 MB factory app (M5Unified + ESP-Hosted
+# Wi-Fi + TLS do not fit the 1.5 MB single-app-large partition).
+# Wi-Fi credentials live in NVS.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# The rev3 bootloader is 0x6130 bytes, too large for the default
+# partition-table offset 0x8000 (bootloader must fit in 0x2000..0x8000).
+# The factory demo also uses 0x9000; partitions.csv shifts NVS to match.
+CONFIG_PARTITION_TABLE_OFFSET=0x9000
+
+# Wi-Fi via the optional Stamp-AddOn C6 (ESP32-C6) over SDIO,
+# ESP-Hosted + esp_wifi_remote. Pins from the CoreP4X factory demo:
+# CLK=43 CMD=44 D0=45 D1=46 D2=47 D3=48, C6 reset=42.
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=44
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=43
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=45
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=46
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=47
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=48
+CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=42
+CONFIG_ESP_HOSTED_SDIO_TX_Q_SIZE=8
+CONFIG_ESP_HOSTED_SDIO_RX_Q_SIZE=8
+CONFIG_ESP_HOSTED_SDIO_RESET_DELAY_MS=3000
+CONFIG_ESP_HOSTED_SLAVE_RESET_ONLY_IF_NECESSARY=y
+CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM=y
+# The C6 module is optional: with it absent the slave never answers, and
+# the ESP-Hosted defaults would restart the whole host every few seconds
+# (USB serial flapping, screen never settling). The factory demo turns
+# both off; do the same so Ethernet-only / offline operation is stable.
+CONFIG_ESP_HOSTED_HOST_RESTART_NO_COMMUNICATION_WITH_SLAVE=n
+CONFIG_ESP_HOSTED_TRANSPORT_RESTART_ON_FAILURE=n
+
+# TLS for Open-Meteo (certificate bundle), lwIP room for Ethernet+Wi-Fi
+# (its buffers, some 40 KB, in PSRAM)
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
+CONFIG_LWIP_MAX_SOCKETS=16
+# Two SNTP servers are configured in main/network.cpp
+CONFIG_LWIP_SNTP_MAX_SERVERS=2
+CONFIG_ESP_HTTP_CLIENT_ENABLE_HTTPS=y

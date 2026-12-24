@@ -1,0 +1,6 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# Partition table itself is at 0x9000 (CONFIG_PARTITION_TABLE_OFFSET):
+# the rev3 bootloader needs more than the 0x6000 bytes before 0x8000.
+nvs,      data, nvs,     0xa000,  0x5000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x600000,

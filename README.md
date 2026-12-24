@@ -3,6 +3,21 @@
 ShapoGFX を試すためのプレイグラウンドです。
 継続的な保守は保証されません。
 
-## [Midnight Carousel](midnight-carousel)
+## [Midnight Carousel](midnight_carousel)
 
-> Opus 5.6 に「ShapoGFX の機能と CoreP4X の性能を最大限活かしてゴージャスなデモを作って」とだけ言ったらこれが出てきた ([2026/12/24](https://x.com/shapoco/status/2135973899804500306))
+> Opus 5.6 に「ShapoGFX の機能と CoreP4X の性能を最大限活かして
+> ゴージャスなデモを作って」とだけ言ったらこれが出てきた
+> ([2026/12/24](https://x.com/shapoco/status/2135973899804500306))
+
+## [Virtual Snow Globe](virtual_snow_globe)
+
+> Muse に CoreP4X でクリスマスっぽいフィッシュタンク VR な置き物を
+> 作ってもらった。
+> ([2026/12/22](https://x.com/shapoco/status/2135329258944045285))
+
+## [Weather Station](weather_station)
+
+> Muse に ShapoGFX を使って CoreP4X で動くお天気モニターを作るように
+> 指示して正しく組み込んでもらえるか試してみた
+> ([2026/12/19](https://x.com/shapoco/status/2134232398489436274))
+
