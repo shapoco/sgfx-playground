@@ -1,0 +1,21 @@
+# PC preview
+build_host/
+build_host.log
+# Preview pictures written beside the scripts (assets live in subdirectories)
+/*/*.png
+
+# Web builds
+/*/web/site/
+
+# What the generators in assets/ wrote on the way (make_models.sh makes it again)
+/*/assets/out/
+
+# ESP-IDF projects (dependencies.lock is kept)
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# Python
+__pycache__/
+*.pyc
