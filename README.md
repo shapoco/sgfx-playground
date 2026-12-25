@@ -3,6 +3,11 @@
 ShapoGFX を試すためのプレイグラウンドです。
 継続的な保守は保証されません。
 
+## [demo3d for Tamagotchi Paradise](demo3d_tamapara)
+
+> ShapoGFX の 3D デモ、たまごっちパラダイスでも動いてワロてる
+> ([2026/12/25](https://x.com/shapoco/status/2136300623851401584))
+
 ## [Midnight Carousel](midnight_carousel)
 
 > Opus 5.6 に「ShapoGFX の機能と CoreP4X の性能を最大限活かして
