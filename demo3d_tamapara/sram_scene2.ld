@@ -1,0 +1,28 @@
+/* tools/pram_pick.py: 25 symbols, 12544 bytes, 20.9% of the line fills of the run it was given */
+*nightmare_city.cpp.o*(
+    .rodata._ZN20nightmare_city_modelL10NEAR_WALLSE
+    .rodata._ZN20nightmare_city_modelL11WALL_HEIGHTE
+    .rodata._ZN20nightmare_city_modelL12mesh0Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh1Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh2Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh3Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh4Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh5Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh6Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh7Prim0VbE
+    .rodata._ZN20nightmare_city_modelL12mesh8Prim0VbE
+    .rodata._ZN20nightmare_city_modelL13WINDOW_LIGHTSE
+    .rodata._ZN20nightmare_city_modelL17mesh0Prim0IndicesE
+    .rodata._ZN20nightmare_city_modelL17mesh4Prim0IndicesE
+    .rodata._ZN20nightmare_city_modelL17mesh5Prim0IndicesE
+    .rodata._ZN20nightmare_city_modelL17mesh6Prim0IndicesE
+    .rodata._ZN20nightmare_city_modelL17mesh8Prim0IndicesE
+    .rodata._ZN20nightmare_city_modelL18mesh6Prim0VerticesE
+    .rodata._ZN20nightmare_city_modelL18mesh8Prim0VerticesE
+    .rodata._ZN20nightmare_city_modelL5LAMPSE
+    .rodata._ZN20nightmare_city_modelL5NOISEE
+    .rodata._ZN20nightmare_city_modelL5SIGNSE
+    .rodata._ZN20nightmare_city_modelL6mat0VcE
+    .rodata._ZN20nightmare_city_modelL7WARNINGE
+    .rodata._ZN6demo3d12_GLOBAL__N_1L8LAMP_RGBE
+)

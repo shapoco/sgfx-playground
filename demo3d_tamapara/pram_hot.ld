@@ -1,0 +1,130 @@
+/* tools/pram_pick.py: 51 symbols, 36000 bytes, 52.9% of the line fills of the run it was given */
+*libshapogfx.a:gfx3d.cpp.o*(
+    .rodata._ZN7shapoco5gfx3d6detailL12TRI_REC_SIZEE
+    .text._ZN7shapoco5gfx3d10Graphics3D10beginLayerEm
+    .text._ZN7shapoco5gfx3d10Graphics3D10beginSceneEv
+    .text._ZN7shapoco5gfx3d10Graphics3D11beginRenderEv
+    .text._ZN7shapoco5gfx3d10Graphics3D11fetchVertexERKNS0_12VertexBufferEtRKNS0_6detail9PrimSetupE.part.0
+    .text._ZN7shapoco5gfx3d10Graphics3D12emitTriangleERKNS0_6detail12CachedVertexES5_S5_RKNS2_9PrimSetupE
+    .text._ZN7shapoco5gfx3d10Graphics3D12putPrimitiveERKNS0_9PrimitiveE
+    .text._ZN7shapoco5gfx3d10Graphics3D12refreshFixedEv
+    .text._ZN7shapoco5gfx3d10Graphics3D14setupPrimitiveEPKNS0_8MaterialERKNS0_12VertexBufferERNS0_6detail9PrimSetupE
+    .text._ZN7shapoco5gfx3d10Graphics3D14storePrimitiveERKNS0_6detail7TriHeadERKNS2_8PlaneSetEbb
+    .text._ZN7shapoco5gfx3d10Graphics3D16putPrimitiveWithERKNS0_9PrimitiveEPKNS0_8MaterialERKNS0_6detail9PrimSetupE
+    .text._ZN7shapoco5gfx3d10Graphics3D24setPerspectiveProjectionEffff
+    .text._ZN7shapoco5gfx3d10Graphics3D5scaleEfff
+    .text._ZN7shapoco5gfx3d10Graphics3D6renderEissssRKNS_5gfx2d7SurfaceEssPKNS0_11DepthOutputE
+    .text._ZN7shapoco5gfx3d10Graphics3D8emitLineENS0_6detail11UnlitVertexES3_PKNS0_8MaterialE
+    .text._ZN7shapoco5gfx3d10Graphics3D8popStateEv
+    .text._ZN7shapoco5gfx3d10Graphics3D9layerByteEv
+    .text._ZN7shapoco5gfx3d10Graphics3D9pushStateEv
+    .text._ZN7shapoco5gfx3d10Graphics3D9transformERKNS0_5mat4fE
+    .text._ZN7shapoco5gfx3dL10edgeSlopesEPKlS2_Pl
+    .text._ZN7shapoco5gfx3dL10makeSolverEPKlS2_RNS0_11PlaneSolverE
+    .text._ZN7shapoco5gfx3dL11rasterSpanTILNS_5gfx2d9BlendModeE0ELNS0_6detail6TexFmtE0ELb0ELNS2_11PixelFormatE3EEEvPhiiRKNS4_4SpanEi
+    .text._ZN7shapoco5gfx3dL13setupTriangleEPKNS0_6detail11SetupVertexES4_S4_imRNS1_7TriHeadERNS1_8PlaneSetE
+    .text._ZN7shapoco5gfx3dL16triangleGeometryEPKlS2_S2_iRNS0_6detail7TriHeadE
+    .text._ZN7shapoco5gfx3dL4divQExxil
+    .text._ZN7shapoco5gfx3dL6fToFixEfil
+    .text._ZN7shapoco5gfx3dL9setupLineERKNS0_7LineEndES3_iimRNS0_6detail7TriHeadERNS4_8PlaneSetE
+    .text._ZN7shapoco5gfx3dL9spanAttrsILb0ELb1EEEvRKNS0_6detail7TriHeadEiiiRNS0_9SpanColorERNS0_7SpanTexE
+    .text._ZN7shapoco5gfx3dL9spanAttrsILb1ELb1EEEvRKNS0_6detail7TriHeadEiiiRNS0_9SpanColorERNS0_7SpanTexE
+    .text._ZN7shapoco5gfx3dL9vertexAtQERKNS0_12VertexBufferEtPKNS0_6detail9PrimSetupERNS4_7VertexQE
+    .text._ZNK7shapoco5gfx3d10Graphics3D11unlitVertexERKNS0_6detail7VertexQERKNS2_9PrimSetupERNS2_11UnlitVertexE
+    .text._ZNK7shapoco5gfx3d10Graphics3D17shadeVertexCustomERKNS0_6detail7VertexQEtRKNS0_12VertexBufferERKNS2_9PrimSetupERNS2_12CachedVertexE
+    .text._ZNK7shapoco5gfx3d10Graphics3D8getStatsEv
+    .text._ZNK7shapoco5gfx3d11PlaneSolverclElll
+    .text._ZNK7shapoco5gfx3d19VertexShaderContext10viewNormalERKNS0_5vec3sE
+    .text._ZNK7shapoco5gfx3d19VertexShaderContext12viewPositionERKNS0_5vec3sE
+    .text._ZZN7shapoco5gfx3d10Graphics3D16putPrimitiveWithERKNS0_9PrimitiveEPKNS0_8MaterialERKNS0_6detail9PrimSetupEENKUltRNS8_11UnlitVertexEE_clEtSD_.isra.0
+)
+*libshapogfx.a:graphics2d.cpp.o*(
+    .text._ZN7shapoco5gfx2d10Graphics2D11setClipRectERKNS0_4RectE
+    .text._ZN7shapoco5gfx2d10Graphics2D14resetTransformEv
+    .text._ZN7shapoco5gfx2d10Graphics2D14setTextOutlineEmiNS0_12OutlineShapeE
+    .text._ZN7shapoco5gfx2d10Graphics2D7setFontENS0_4FontE
+    .text._ZN7shapoco5gfx2d10Graphics2D8setBlendENS0_9BlendModeEi
+    .text._ZN7shapoco5gfx2d10Graphics2D9setTargetERKNS0_7SurfaceE
+)
+*libshapogfx.a:scene.cpp.o*(
+    .text._ZN7shapoco5gfx3d10Graphics3D7putNodeERKNS0_4NodeEPNS0_11NodeVisitorE
+)
+*nightmare_city.cpp.o*(
+    .text._ZN6demo3d12_GLOBAL__N_113ceilingVertexERKN7shapoco5gfx3d19VertexShaderContextERKNS2_8VertexInEtRNS2_9VertexOutE
+)
+*plant_by_the_window.cpp.o*(
+    .text._ZN6demo3d12_GLOBAL__N_110leafVertexERKN7shapoco5gfx3d19VertexShaderContextERKNS2_8VertexInEtRNS2_9VertexOutE
+)
+*show.cpp.o*(
+    .rodata._ZN12_GLOBAL__N_1L10SCENE_DATAE
+    .rodata._ZN7shapoco5gfx2dL26ShapoSansP_s07c05a01GlyphsE
+    .text._ZN4Show4drawERN7shapoco5gfx2d10Graphics2DEi
+)
+*snowy_mountain.cpp.o*(
+    .text._ZN6demo3d12_GLOBAL__N_111cloudVertexERKN7shapoco5gfx3d19VertexShaderContextERKNS2_8VertexInEtRNS2_9VertexOutE
+    .text._ZNK6demo3d13SnowyMountain4nameEv
+)
+/* tools/pram_pick.py: 49 symbols, 15210 bytes, 16.7% of the line fills of the run it was given */
+*arowana_tank.cpp.o*(
+    .rodata._ZN18arowana_tank_modelL10mesh7PrimsE
+    .rodata._ZN18arowana_tank_modelL12mesh2Prim0VbE
+    .rodata._ZN18arowana_tank_modelL12mesh3Prim0VbE
+    .rodata._ZN18arowana_tank_modelL12mesh4Prim0VbE
+    .rodata._ZN18arowana_tank_modelL12mesh5Prim0VbE
+    .rodata._ZN18arowana_tank_modelL12mesh6Prim0VbE
+    .rodata._ZN18arowana_tank_modelL12mesh9Prim0VbE
+    .rodata._ZN18arowana_tank_modelL17mesh9Prim0IndicesE
+    .text._ZNK6demo3d11ArowanaTank4nameEv
+)
+*libshapogfx.a:gfx3d.cpp.o*(
+    .text._ZN7shapoco5gfx3d10Graphics3D12loadIdentityEv
+    .text._ZN7shapoco5gfx3d10Graphics3D13setClearColorERKNS_5gfx2d6colorfE
+    .text._ZN7shapoco5gfx3d10Graphics3D21setEnvironmentMapAxesEv
+    .text._ZN7shapoco5gfx3d10Graphics3D22enableEnvironmentLightERKNS_5gfx2d6colorfE
+    .text._ZN7shapoco5gfx3d10Graphics3D6lookAtERKNS0_5vec3fES4_S4_
+    .text._ZN7shapoco5gfx3d10Graphics3D8endSceneEv
+    .text._ZN7shapoco5gfx3d10Graphics3D9emitPointERKNS0_6detail11UnlitVertexEPKNS0_8MaterialE
+    .text._ZN7shapoco5gfx3d10Graphics3D9translateEfff
+    .text._ZN7shapoco5gfx3dL11rasterSpanTILNS_5gfx2d9BlendModeE0ELNS0_6detail6TexFmtE0ELb1ELNS2_11PixelFormatE3EEEvPhiiRKNS4_4SpanEi
+    .text._ZN7shapoco5gfx3dL11rasterSpanTILNS_5gfx2d9BlendModeE2ELNS0_6detail6TexFmtE0ELb0ELNS2_11PixelFormatE3EEEvPhiiRKNS4_4SpanEi
+    .text._ZN7shapoco5gfx3dL11rasterSpanTILNS_5gfx2d9BlendModeE2ELNS0_6detail6TexFmtE0ELb1ELNS2_11PixelFormatE3EEEvPhiiRKNS4_4SpanEi
+    .text._ZN7shapoco5gfx3dL9shadeSpanERKNS0_17SpanShaderContextERKNS0_6ShaderERNS0_8SpanArgsENS_5gfx2d11PixelFormatEiPhiRKNS0_6detail4SpanEi.isra.0
+    .text._ZN7shapoco5gfx3dL9spanAttrsILb1ELb0EEEvRKNS0_6detail7TriHeadEiiiRNS0_9SpanColorERNS0_7SpanTexE.isra.0
+    .text._ZNK7shapoco5gfx3d10Graphics3D11shadeVertexERKNS0_6detail7VertexQERKNS2_9PrimSetupERNS2_12CachedVertexE
+    .text._ZNK7shapoco5gfx3d10Graphics3D7projectENS0_6detail7ViewPosERNS2_12ShadedVertexE
+)
+*libshapogfx.a:graphics2d.cpp.o*(
+    .text._ZN7shapoco5gfx2d10Graphics2D10drawStringEPKc
+)
+*nightmare_city.cpp.o*(
+    .rodata._ZN6demo3d12_GLOBAL__N_1L8SIGN_RGBE
+    .rodata._ZTVN6demo3d13NightmareCityE
+    .text._ZN6demo3d12_GLOBAL__N_110glowVertexERKN7shapoco5gfx3d19VertexShaderContextERKNS2_8VertexInEtRNS2_9VertexOutE
+)
+*plant_by_the_window.cpp.o*(
+    .rodata._ZN25plant_by_the_window_modelL11mesh12PrimsE
+    .rodata._ZN25plant_by_the_window_modelL12mesh1Prim0VbE
+    .rodata._ZN25plant_by_the_window_modelL12mesh2Prim0VbE
+    .rodata._ZN25plant_by_the_window_modelL12mesh9Prim0VbE
+    .rodata._ZN25plant_by_the_window_modelL13mesh11Prim0VbE
+    .rodata._ZN25plant_by_the_window_modelL4mat5E
+    .rodata._ZN25plant_by_the_window_modelL4tex2E
+    .rodata._ZN25plant_by_the_window_modelL6mat0VcE
+    .rodata._ZN25plant_by_the_window_modelL6mesh11E
+    .rodata._ZN25plant_by_the_window_modelL9node_WallE
+    .rodata._ZN6demo3d12_GLOBAL__N_1L12DUST_INDICESE
+    .rodata._ZN6demo3d12_GLOBAL__N_1L13MIDRIB_BUFFERE
+    .rodata._ZN6demo3d12_GLOBAL__N_1L9BILLBOARDE
+    .rodata._ZN6demo3d12_GLOBAL__N_1L9DROP_SETSE
+    .rodata._ZTVN6demo3d16PlantByTheWindowE
+    .text._ZN6demo3d12_GLOBAL__N_110tintVertexERKN7shapoco5gfx3d19VertexShaderContextERKNS2_8VertexInEtRNS2_9VertexOutE
+    .text._ZN6demo3d12_GLOBAL__N_111glintVertexERKN7shapoco5gfx3d19VertexShaderContextERKNS2_8VertexInEtRNS2_9VertexOutE
+    .text._ZN6demo3d16PlantByTheWindow5buildERN7shapoco5gfx3d10Graphics3DEf
+    .text._ZN6demo3d16PlantByTheWindowD0Ev
+)
+*show.cpp.o*(
+    .text._ZN4Show6updateEm
+)
+*snowy_mountain.cpp.o*(
+    .rodata._ZN20snowy_mountain_modelL10mesh0PrimsE
+)

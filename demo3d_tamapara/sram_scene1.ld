@@ -1,0 +1,23 @@
+/* tools/pram_pick.py: 20 symbols, 9790 bytes, 32.4% of the line fills of the run it was given */
+*snowy_mountain.cpp.o*(
+    .rodata._ZN20snowy_mountain_modelL10mesh1PrimsE
+    .rodata._ZN20snowy_mountain_modelL10mesh2PrimsE
+    .rodata._ZN20snowy_mountain_modelL10mesh3PrimsE
+    .rodata._ZN20snowy_mountain_modelL12mesh0Prim0VbE
+    .rodata._ZN20snowy_mountain_modelL12mesh1Prim0VbE
+    .rodata._ZN20snowy_mountain_modelL12mesh2Prim0VbE
+    .rodata._ZN20snowy_mountain_modelL12mesh3Prim0VbE
+    .rodata._ZN20snowy_mountain_modelL12mesh4Prim0VbE
+    .rodata._ZN20snowy_mountain_modelL17mesh0Prim0IndicesE
+    .rodata._ZN20snowy_mountain_modelL17mesh2Prim0IndicesE
+    .rodata._ZN20snowy_mountain_modelL17mesh3Prim0IndicesE
+    .rodata._ZN20snowy_mountain_modelL17mesh4Prim0IndicesE
+    .rodata._ZN20snowy_mountain_modelL18mesh0Prim0VerticesE
+    .rodata._ZN20snowy_mountain_modelL18mesh2Prim0VerticesE
+    .rodata._ZN20snowy_mountain_modelL18mesh3Prim0VerticesE
+    .rodata._ZN20snowy_mountain_modelL18mesh4Prim0VerticesE
+    .rodata._ZN20snowy_mountain_modelL5NOISEE
+    .rodata._ZN20snowy_mountain_modelL6mat0VcE
+    .rodata._ZN20snowy_mountain_modelL6mat1VcE
+    .rodata._ZZN6demo3d13SnowyMountain7putDustERN7shapoco5gfx3d10Graphics3DEE7INDICES
+)

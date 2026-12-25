@@ -1,0 +1,24 @@
+/* tools/pram_pick.py: 21 symbols, 12600 bytes, 18.5% of the line fills of the run it was given */
+*arowana_tank.cpp.o*(
+    .rodata._ZN13arowana_modelL12mesh0Prim0VbE
+    .rodata._ZN13arowana_modelL18mesh0Prim0TangentsE
+    .rodata._ZN18arowana_tank_modelL11ROOM_LIGHTSE
+    .rodata._ZN18arowana_tank_modelL12mesh1Prim0VbE
+    .rodata._ZN18arowana_tank_modelL17mesh0Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL17mesh2Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL17mesh3Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL17mesh4Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL17mesh6Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL17mesh7Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL17mesh8Prim0IndicesE
+    .rodata._ZN18arowana_tank_modelL18mesh0Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh2Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh3Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh4Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh5Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh6Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh8Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL18mesh9Prim0VerticesE
+    .rodata._ZN18arowana_tank_modelL6mat0VcE
+    .rodata._ZN6demo3dL5BAYERE
+)
