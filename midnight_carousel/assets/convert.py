@@ -56,9 +56,9 @@ if want('panorama') or want('envmap'):
     P = panorama()
     if want('panorama'): image('panorama', P)
     if want('envmap'):  # what gold sees: the night, the lit canopy above, bulbs
-        n = 128; u, v = np.meshgrid((np.arange(n) + .5) / n * 2 - 1, (np.arange(n) + .5) / n * 2 - 1); r2 = np.minimum(u * u + v * v, 1)
-        k = 2 * np.sqrt(1 - r2); d = np.stack([u * k, 2 * r2 - 1, v * k], -1); d[u * u + v * v >= 1] = (0, 1, 0)
-        el = np.arcsin(np.clip(d[..., 1], -1, 1)); ph = np.arctan2(d[..., 2], d[..., 0])
+        # envMapDir() of ShapoGFX 1.32: equirectangular, the zenith at the top, +X at the center and +Z to its right
+        w, h = 256, 64; ph, el = np.meshgrid(((np.arange(w) + .5) / w - .5) * 2 * math.pi, (.5 - (np.arange(h) + .5) / h) * math.pi)
+        d = np.stack([np.cos(el) * np.cos(ph), np.sin(el), np.cos(el) * np.sin(ph)], -1)
         t = np.tan(np.clip(np.abs(el), 0, .66)); py = np.clip(((1 - t / TAN) * PH), 0, PH - 1).astype(int); px = ((ph / (2 * math.pi) + .5) * PW).astype(int) % PW
         S = np.asarray(Image.fromarray((P * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9))) / 255.
         c = S[py, px] * np.where(el < 0, .6, 1.)[..., None] * .8
