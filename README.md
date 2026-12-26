@@ -3,6 +3,11 @@
 ShapoGFX を試すためのプレイグラウンドです。
 継続的な保守は保証されません。
 
+## [demo3d for RP2350 DVI-D Output](demo3d_hdmi_rp2)
+
+> ShapoGFX の 3D デモを Raspberry Pi Pico 2 で動かし、HSTX から DVI-D
+> (640x480@60Hz または 1280x720@60Hz) で出力する
+
 ## [demo3d for Tamagotchi Paradise](demo3d_tamapara)
 
 > ShapoGFX の 3D デモ、たまごっちパラダイスでも動いてワロてる
