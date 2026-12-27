@@ -3,8 +3,9 @@
 //
 // The strips are RGB565 big-endian (RGB565_SWAPPED); the panel is a 480x480
 // raster, RGB565 little-endian, scanned out continuously from PSRAM. The PPA
-// swaps the bytes of each strip (and at rotation 2 turns it by 180 degrees)
-// on its way into the framebuffer. A frame smaller than the panel is
+// swaps the bytes of each strip and turns it by 180 degrees (the panel is
+// mounted upside down: M5GFX's offset_rotation is 2) on its way into the
+// framebuffer. A frame smaller than the panel is
 // centered; the border stays black from init().
 //
 // This reaches into M5GFX's Panel_DSI (not re-exported by M5GFX.h) for the
@@ -75,7 +76,9 @@ class PpaPanelOut : public PanelOut {
     }
     panelW_ = panel->config().panel_width;
     panelH_ = panel->config().panel_height;
-    rotation_ = gfx.getRotation() & 3;
+    // getRotation() is without the panel's offset, which M5GFX adds when it
+    // draws; writing the framebuffer directly, it has to be added here
+    rotation_ = (gfx.getRotation() + panel->config().offset_rotation) & 3;
     if ((rotation_ != 0 && rotation_ != 2) || w * scale > panelW_ || h * scale > panelH_) {
       std::printf("unexpected geometry: panel %dx%d, rotation %d, frame %dx%d\n", panelW_,
                   panelH_, rotation_, w, h);

@@ -28,9 +28,6 @@ namespace {
 constexpr size_t ARENA2D_SCRATCH_BYTES = 16384;
 constexpr uint32_t WORKER_STACK_BYTES = 16 * 1024;
 constexpr int64_t LOG_INTERVAL_US = 5000000;
-// M5GFX 0.3.1 reports the CoreP4X's touch turned by 180 degrees against the
-// panel
-constexpr bool TOUCH_ROTATE_180 = true;
 
 App g_app = {};
 Hooks g_hooks = {};
@@ -138,8 +135,8 @@ Pointer pollTouch() {
     const auto &d = M5.Touch.getDetail(0);
     if (d.isPressed()) {
       p.down = true;
-      p.x = (int16_t)(TOUCH_ROTATE_180 ? SCREEN_W - 1 - d.x : d.x);
-      p.y = (int16_t)(TOUCH_ROTATE_180 ? SCREEN_H - 1 - d.y : d.y);
+      p.x = (int16_t)d.x;
+      p.y = (int16_t)d.y;
     }
   }
   return p;
