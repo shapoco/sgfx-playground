@@ -61,6 +61,11 @@ real board; see those projects' AGENTS.md for the full story.
   (+X right, +Y top, +Z out); BMI270 and LSM6DS3TR-C boards both map
   to it. `imuflip x|y|z` is the escape hatch if a board disagrees.
   Yaw is unobservable (no magnetometer): tap resets the reference.
+- `M5.Imu.update()` must be called before every `M5.Imu.getImuData()`
+  (`pollImu()` does): getImuData() only converts the last sample read,
+  and `M5.update()` does not read the IMU. Without it the values stay
+  frozen at the first sample with no error (`valid 1`, accel ~1 g). Sign
+  of it in the log: accel identical in every line.
 
 ## Model notes
 

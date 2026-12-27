@@ -132,6 +132,9 @@ ImuSample pollImu() {
   ImuSample s = {};
   s.type = (int)M5.Imu.getType();
   if (M5.Imu.isEnabled()) {
+    // getImuData() only converts what update() has read from the sensor, and
+    // M5.update() does not call that
+    M5.Imu.update();
     const auto &d = M5.Imu.getImuData();
     s.valid = true;
     s.accel[0] = d.accel.x;

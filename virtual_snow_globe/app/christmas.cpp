@@ -196,7 +196,9 @@ void updateAttitude(const Frame &frame) {
       const float err = std::atan2(crossLen, vdot(aMeas, gBody));
       const float alpha = 1.0f - std::exp(-dt / 0.7f);
       const Quat qCorr = Quat::axisAngle(cross, err * alpha);
-      attitude = (qCorr * attitude).normalized();
+      // The axis is in device coordinates: multiplied from the right, like
+      // the gyro's step
+      attitude = (attitude * qCorr).normalized();
     }
   }
 
