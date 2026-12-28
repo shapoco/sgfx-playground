@@ -1,0 +1,10 @@
+# Build outputs and fetched components: never part of a copy of the starter
+build/
+build_host/
+build_host.log
+managed_components/
+sdkconfig
+sdkconfig.old
+# Preview pictures written beside the scripts (assets live in subdirectories)
+/*.png
+/web/site/

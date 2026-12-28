@@ -1,0 +1,48 @@
+# M5Stack CoreS3 (ESP32-S3, 16 MB flash, 8 MB PSRAM).
+# After changing this file delete sdkconfig, or the change is not seen.
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# USB-C goes to the chip's own USB-Serial/JTAG
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Code and constants are read from flash through the caches. The ESP-IDF
+# default (DIO) takes twice as long per cache miss
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+
+# Whatever the application puts there with Memory::LARGE lives in PSRAM,
+# which is a quad SPI one on the CoreS3 (slow: see AGENTS.md)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# The largest caches there are: pictures come from flash or PSRAM and the
+# code from flash
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+
+# Reaches the whole tree: the frame time is spent in ShapoGFX's rasterizer
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# app::setup() and app::update() run on the main task (the stack comes out
+# of the internal RAM, so no more than the task of the second core has)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# The cores that draw do not yield for long, so the watchdog would fire on
+# whichever one the idle task never reaches
+CONFIG_ESP_TASK_WDT_INIT=n
+
+# Room for the music: partitions.csv
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ShapoGFX: the strips are RGB565_SWAPPED (the byte order the panel takes);
+# the pixel formats nothing draws into come out. Keep these in step with
+# host/CMakeLists.txt, which builds the preview with the same options.
+CONFIG_SHAPOGFX_FORMAT_GRAY1=n
+CONFIG_SHAPOGFX_FORMAT_RGB444=n
+
+# The custom shaders of gfx3d
+CONFIG_SHAPOGFX3D_SHADER=y

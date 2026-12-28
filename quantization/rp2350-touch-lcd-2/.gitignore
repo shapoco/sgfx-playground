@@ -1,0 +1,7 @@
+# Build outputs: never part of a copy of the starter
+build/
+build_host/
+build_host.log
+# Preview pictures written beside the scripts (assets live in subdirectories)
+/*.png
+/web/site/

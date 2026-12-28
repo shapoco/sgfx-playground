@@ -1,0 +1,10 @@
+dependencies:
+  # M5Unified brings the board up (PMIC, panel, touch); M5GFX is the panel
+  # and the SPI bus the strips go out on (public setWindow / writePixelsDMA /
+  # dmaBusy only). Pinned exact to what ShapoGFX's example/m5cores3/grassland3d
+  # (the origin of panel_spi.cpp; its manifest asks for ^0.2.25 and ^0.2.18)
+  # resolved to in its dependencies.lock, so that a copy of this project
+  # builds what was checked. Bump deliberately.
+  m5stack/m5gfx: "0.2.36"
+  m5stack/m5unified: "0.2.23"
+  idf: ">=5.5"
