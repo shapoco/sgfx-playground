@@ -19,6 +19,11 @@ ShapoGFX を試すためのプレイグラウンドです。
 > ゴージャスなデモを作って」とだけ言ったらこれが出てきた
 > ([2026/12/24](https://x.com/shapoco/status/2135973899804500306))
 
+## [VESSEL](vessel)
+
+> 2010 年ごろのデモシーン風のデモ。体のないものが、信号、鉄、水銀、神経、皮膚と
+> 器を乗り換えていく約 3 分。CoreS3、CoreP4X、CYD、RP2350-Touch-LCD-2 で動作
+
 ## [Virtual Snow Globe](virtual_snow_globe)
 
 > Muse に CoreP4X でクリスマスっぽいフィッシュタンク VR な置き物を

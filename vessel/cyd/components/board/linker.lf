@@ -1,0 +1,12 @@
+# ShapoGFX's 3D renderer runs from internal RAM (IRAM, which the ESP-IDF
+# leaves partly unused and which is no part of the data heap). Flash is read
+# through a cache of 32 KB, two ways, per core, and an application's textures
+# and meshes are read through it for every pixel and vertex: the renderer in
+# flash would share it with them, and each would push the other out (a third
+# of the frame rate with ShapoGFX's demo3d on this board). After ShapoGFX 1.26.0's
+# example/cyd/components/demo3d/linker.lf.in. The archive is named after the
+# directory of the clone that SHAPOGFX_PATH points at (shapo-gfx).
+[mapping:board_renderer]
+archive: libshapo-gfx.a
+entries:
+    gfx3d (noflash)
