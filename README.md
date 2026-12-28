@@ -3,10 +3,16 @@
 ShapoGFX を試すためのプレイグラウンドです。
 継続的な保守は保証されません。
 
+## [VESSEL](vessel)
+
+> Opus5.6 に「 #ShapoGFX を使って 2010 年ごろのデモシーンっぽいやつを作って」
+> って言ったらこれが出てきた
+> ([2026/12/28](https://x.com/shapoco/status/2137347008407163182))
+
 ## [demo3d for RP2350 DVI-D Output](demo3d_hdmi_rp2)
 
-> ShapoGFX の 3D デモを Raspberry Pi Pico 2 で動かし、HSTX から DVI-D
-> (640x480@60Hz または 1280x720@60Hz) で出力する
+ShapoGFX の 3D デモを Raspberry Pi Pico 2 で動かし、HSTX から DVI-D
+(640x480@60Hz または 1280x720@60Hz) で出力する
 
 ## [demo3d for Tamagotchi Paradise](demo3d_tamapara)
 
@@ -18,11 +24,6 @@ ShapoGFX を試すためのプレイグラウンドです。
 > Opus 5.6 に「ShapoGFX の機能と CoreP4X の性能を最大限活かして
 > ゴージャスなデモを作って」とだけ言ったらこれが出てきた
 > ([2026/12/24](https://x.com/shapoco/status/2135973899804500306))
-
-## [VESSEL](vessel)
-
-> 2010 年ごろのデモシーン風のデモ。体のないものが、信号、鉄、水銀、神経、皮膚と
-> 器を乗り換えていく約 3 分。CoreS3、CoreP4X、CYD、RP2350-Touch-LCD-2 で動作
 
 ## [Virtual Snow Globe](virtual_snow_globe)
 
