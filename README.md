@@ -3,41 +3,13 @@
 ShapoGFX を試すためのプレイグラウンドです。
 継続的な保守は保証されません。
 
-## [Quantization](quantization)
-
-サーバールームで生まれた異質な立方体が、画面、人、街、地球を順に量子化していく物語デモ (BGM 付き)
-
-## [VESSEL](vessel)
-
-> Opus5.6 に「 #ShapoGFX を使って 2010 年ごろのデモシーンっぽいやつを作って」
-> って言ったらこれが出てきた
-> ([2026/12/28](https://x.com/shapoco/status/2137347008407163182))
-
-## [demo3d for RP2350 DVI-D Output](demo3d_hdmi_rp2)
-
-ShapoGFX の 3D デモを Raspberry Pi Pico 2 で動かし、HSTX から DVI-D
-(640x480@60Hz または 1280x720@60Hz) で出力する
-
-## [demo3d for Tamagotchi Paradise](demo3d_tamapara)
-
-> ShapoGFX の 3D デモ、たまごっちパラダイスでも動いてワロてる
-> ([2026/12/25](https://x.com/shapoco/status/2136300623851401584))
-
-## [Midnight Carousel](midnight_carousel)
-
-> Opus 5.6 に「ShapoGFX の機能と CoreP4X の性能を最大限活かして
-> ゴージャスなデモを作って」とだけ言ったらこれが出てきた
-> ([2026/12/24](https://x.com/shapoco/status/2135973899804500306))
-
-## [Virtual Snow Globe](virtual_snow_globe)
-
-> Muse に CoreP4X でクリスマスっぽいフィッシュタンク VR な置き物を
-> 作ってもらった。
-> ([2026/12/22](https://x.com/shapoco/status/2135329258944045285))
-
-## [Weather Station](weather_station)
-
-> Muse に ShapoGFX を使って CoreP4X で動くお天気モニターを作るように
-> 指示して正しく組み込んでもらえるか試してみた
-> ([2026/12/19](https://x.com/shapoco/status/2134232398489436274))
-
+|作品|説明|
+|:---:|:---|
+|<a href="vigil"><img src="thumbnails/vigil.jpg" width="200" alt="VIGIL"></a>|**[VIGIL](vigil)**<br>朽ちた聖堂で、一人の騎士が黒い異形の群れと戦い続ける、3D アクションゲーム風のオートデモ。タップで視点を切り替えられる。効果音付き<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|
+|<a href="quantization"><img src="thumbnails/quantization.jpg" width="200" alt="Quantization"></a>|**[Quantization](quantization)**<br>サーバールームで生まれた異質な立方体が、画面、人、街、地球を順に量子化していく物語デモ。BGM 付き<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|
+|<a href="vessel"><img src="thumbnails/vessel.jpg" width="200" alt="VESSEL"></a>|**[VESSEL](vessel)**<br>体のないものが、鉄、水銀、神経、皮膚と器を乗り換えていく、2010 年ごろのデモシーン風の映像作品<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|
+|<a href="demo3d_hdmi_rp2"><img src="thumbnails/demo3d_hdmi_rp2.jpg" width="200" alt="demo3d for RP2350 DVI-D Output"></a>|**[demo3d for RP2350 DVI-D Output](demo3d_hdmi_rp2)**<br>ShapoGFX の 3D デモを、RP2350 の HSTX から DVI-D (640x480 または 1280x720) で出力する<br>**動作デバイス:** Raspberry Pi Pico 2|
+|<a href="demo3d_tamapara"><img src="thumbnails/demo3d_tamapara.jpg" width="200" alt="demo3d for Tamagotchi Paradise"></a>|**[demo3d for Tamagotchi Paradise](demo3d_tamapara)**<br>ShapoGFX の 3D デモを、FPU のない Cortex-M3 と 128x128 の画面で動かす試作。純正ファームウェアは残したまま起動できる<br>**動作デバイス:** たまごっちパラダイス|
+|<a href="midnight_carousel"><img src="thumbnails/midnight_carousel.jpg" width="200" alt="Midnight Carousel"></a>|**[Midnight Carousel](midnight_carousel)**<br>凍った湖に立つ夜のメリーゴーラウンドから馬たちが駆け出し、オーロラの空へ舞い上がる、93 秒のショー<br>**動作デバイス:** CoreP4X|
+|<a href="virtual_snow_globe"><img src="thumbnails/virtual_snow_globe.jpg" width="200" alt="Virtual Snow Globe"></a>|**[Virtual Snow Globe](virtual_snow_globe)**<br>本体を傾けると、画面の奥に本当にあるかのように見え方が変わる、クリスマス・イブの雪のジオラマ<br>**動作デバイス:** CoreP4X|
+|<a href="weather_station"><img src="thumbnails/weather_station.jpg" width="200" alt="Weather Station"></a>|**[Weather Station](weather_station)**<br>天気と時刻に合わせて変わる 3D の草原を背景に、福岡市の現況と予報を表示するお天気モニター<br>**動作デバイス:** CoreP4X|
