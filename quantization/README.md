@@ -102,3 +102,4 @@ CoreP4X は画面の転送を待たないため、軽い場面で値が大きく
 ## ライセンス
 
 右上の数字と題字は DejaVu Serif Condensed (<https://dejavu-fonts.github.io/License.html>) から変換した、使う文字だけのビットマップです。
+ライセンス文は [DejaVu-LICENSE.txt](DejaVu-LICENSE.txt) です。

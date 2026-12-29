@@ -1,5 +1,11 @@
 // HSTX の設定は LcdTap (https://github.com/shapoco/lcdtap、MIT License) の hstx_out.cpp を
 // 元にしている。ピン配置も同じ
+//
+// HSTX のコマンド列と同期信号は、pico-examples の dvi_out_hstx_encoder.c
+// (https://github.com/raspberrypi/pico-examples) に由来する部分を含む:
+// Copyright (c) 2024 Raspberry Pi (Trading) Ltd.
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
+// BSD-3-Clause の全文は pico-examples-LICENSE.txt
 
 #include "dvi_out.hpp"
 

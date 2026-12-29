@@ -13,3 +13,18 @@ ShapoGFX を試すためのプレイグラウンドです。
 |<a href="midnight_carousel"><img src="thumbnails/midnight_carousel.jpg" width="200" alt="Midnight Carousel"></a>|**[Midnight Carousel](midnight_carousel)**<br>凍った湖に立つ夜のメリーゴーラウンドから馬たちが駆け出し、オーロラの空へ舞い上がる、93 秒のショー<br>**動作デバイス:** CoreP4X|
 |<a href="virtual_snow_globe"><img src="thumbnails/virtual_snow_globe.jpg" width="200" alt="Virtual Snow Globe"></a>|**[Virtual Snow Globe](virtual_snow_globe)**<br>本体を傾けると、画面の奥に本当にあるかのように見え方が変わる、クリスマス・イブの雪のジオラマ<br>**動作デバイス:** CoreP4X|
 |<a href="weather_station"><img src="thumbnails/weather_station.jpg" width="200" alt="Weather Station"></a>|**[Weather Station](weather_station)**<br>天気と時刻に合わせて変わる 3D の草原を背景に、福岡市の現況と予報を表示するお天気モニター<br>**動作デバイス:** CoreP4X|
+
+## ライセンス
+
+以下を除き、[MIT License](LICENSE) です。
+
+|対象|ライセンス|
+|:---|:---|
+|[demo3d_tamapara](demo3d_tamapara) 全体|GPL-3.0-or-later ([LICENSE](demo3d_tamapara/LICENSE)、[NOTICE](demo3d_tamapara/hw/NOTICE.md))|
+|[demo3d_hdmi_rp2/dvi_out.cpp](demo3d_hdmi_rp2/dvi_out.cpp) のうち pico-examples に由来する部分|BSD-3-Clause ([ライセンス文](demo3d_hdmi_rp2/pico-examples-LICENSE.txt))|
+|Cinzel: [Cinzel.ttf](midnight_carousel/assets/fonts/Cinzel.ttf)、[fonts.hpp](midnight_carousel/app/model/fonts.hpp)|SIL OFL 1.1 ([ライセンス文](midnight_carousel/assets/fonts/Cinzel-OFL.txt))|
+|Noto Sans CJK JP: [サブセット](weather_station/assets/NotoSansCJKjp-Bold-subset.ttf)、[font_jp.hpp](weather_station/app/model/font_jp.hpp)|SIL OFL 1.1 ([ライセンス文](weather_station/assets/NotoSansCJKjp-OFL.txt))|
+|DejaVu Serif Condensed: quantization の [serif_font.hpp](quantization/app/serif_font.hpp)、[title_font.hpp](quantization/app/title_font.hpp)|DejaVu Fonts License ([ライセンス文](quantization/DejaVu-LICENSE.txt))|
+|DejaVu Serif Condensed: vigil の [label_font.hpp](vigil/app/model/label_font.hpp)|DejaVu Fonts License ([ライセンス文](vigil/DejaVu-LICENSE.txt))|
+
+Weather Station が表示する天気データは [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) のもので、無料の API は非商用に限られます。

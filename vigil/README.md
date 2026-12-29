@@ -80,3 +80,4 @@ CYD はテクスチャが半分の大きさで、CoreP4X 以外の敵は粗い�
 
 聖堂、キャラクター、動き、効果音はすべてこのデモのために `assets/` のスクリプトで作ったもので、外部の素材は使っていません。
 画面の文字は DejaVu Serif Condensed Bold (<https://dejavu-fonts.github.io/License.html>) から変換した、使う文字だけのビットマップです。
+ライセンス文は [DejaVu-LICENSE.txt](DejaVu-LICENSE.txt) です。

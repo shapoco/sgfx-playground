@@ -103,3 +103,5 @@ DVI-D のピン配置は [LcdTap](https://github.com/shapoco/lcdtap) (Pico-DVI-S
 ## ライセンス
 
 `clocks.cpp` と `dvi_out.cpp` のクロックと HSTX の設定は、LcdTap (MIT License) を元にしています。
+`dvi_out.cpp` の HSTX のコマンド列と同期信号には、Raspberry Pi の [pico-examples](https://github.com/raspberrypi/pico-examples)
+(`dvi_out_hstx_encoder`、BSD-3-Clause) に由来する部分があります。ライセンス文は [pico-examples-LICENSE.txt](pico-examples-LICENSE.txt) です。
