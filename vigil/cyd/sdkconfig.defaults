@@ -1,0 +1,46 @@
+# Cheap Yellow Display (ESP32-2432S028R: ESP32-WROOM-32E, 4 MB flash, no
+# PSRAM). After changing this file delete sdkconfig, or the change is not seen.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# Code and constants are fetched from flash on every miss of the cache
+# (32 KB per core): QIO at 80 MHz
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# Reaches the whole tree: the frame time is spent in ShapoGFX's rasterizer
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# app::setup() and app::update() run on the main task. All RAM is internal
+# and scarce: raise this only as far as the application needs.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# The cores that draw do not yield for long, so the watchdog would fire on
+# whichever one the idle task never reaches
+CONFIG_ESP_TASK_WDT_INIT=n
+
+# Room for the textures and the sounds: partitions.csv. The table keeps the NVS partition, which
+# holds the calibration of the touch panel, where it was.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Only when the application links Wi-Fi: its code stays out of IRAM, which
+# ShapoGFX's 3D renderer needs (components/board/linker.lf). With the
+# defaults (y) the link fails, IRAM being 2 KB short.
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+
+# ShapoGFX: the strips are RGB565_SWAPPED (the byte order the panel takes);
+# the pixel formats nothing draws into come out. Keep these in step with
+# host/CMakeLists.txt, which builds the preview with the same options.
+CONFIG_SHAPOGFX_FORMAT_GRAY1=n
+CONFIG_SHAPOGFX_FORMAT_RGB444=n
+# The ESP32 has an FPU, which ShapoGFX does not detect on it
+CONFIG_SHAPOGFX2D_FPU_SQRT_ON=y
+
+# Skinned models, clean lines where polygons meet, small records
+CONFIG_SHAPOGFX3D_SKIN=y
+CONFIG_SHAPOGFX3D_INTERSECT=y
+CONFIG_SHAPOGFX3D_COMPACT_RECORDS=2
