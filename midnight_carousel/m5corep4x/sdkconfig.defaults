@@ -36,6 +36,11 @@ CONFIG_ESP_TASK_WDT_INIT=n
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 
+# With ESP-IDF 5.5.7 the bootloader for chip revision v3.1 and later is 304
+# bytes larger than the 24 KB before the partition table; without its info
+# messages it fits
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+
 # ShapoGFX: the strips are RGB565_SWAPPED (the byte order the panel takes);
 # the pixel formats nothing draws into come out. Keep these in step with
 # ../host/CMakeLists.txt, which builds the preview with the same options.
