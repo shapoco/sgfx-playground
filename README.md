@@ -5,7 +5,7 @@ ShapoGFX を試すためのプレイグラウンドです。
 
 |作品|説明|
 |:---:|:---|
-|<a href="pocket_tank"><img src="thumbnails/pocket_tank.jpg" width="200" alt="Pocket Tank"></a>|**[Pocket Tank](pocket_tank)**<br>本体を小さな水槽に見立て、傾けると透明な水とゴムのアヒルが実寸・実時間で揺れる流体シミュレーション。水は屈折と全反射だけで見える<br>**動作デバイス:** CoreP4X|
+|<a href="pocket_tank"><img src="thumbnails/pocket_tank.jpg" width="200" alt="Pocket Tank"></a>|**[Pocket Tank](pocket_tank)**<br>本体を小さな水槽に見立て、傾けると透明な水とゴムのアヒルが実寸・実時間で揺れる流体シミュレーション。水は屈折と全反射だけで見える<br>**動作デバイス:** CoreP4X、RP2350-Touch-LCD-2|
 |<a href="vigil"><img src="thumbnails/vigil.jpg" width="200" alt="VIGIL"></a>|**[VIGIL](vigil)**<br>朽ちた聖堂で、一人の騎士が黒い異形の群れと戦い続ける、3D アクションゲーム風のオートデモ。タップで視点を切り替えられる。効果音付き<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|
 |<a href="quantization"><img src="thumbnails/quantization.jpg" width="200" alt="Quantization"></a>|**[Quantization](quantization)**<br>サーバールームで生まれた異質な立方体が、画面、人、街、地球を順に量子化していく物語デモ。BGM 付き<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|
 |<a href="vessel"><img src="thumbnails/vessel.jpg" width="200" alt="VESSEL"></a>|**[VESSEL](vessel)**<br>体のないものが、鉄、水銀、神経、皮膚と器を乗り換えていく、2010 年ごろのデモシーン風の映像作品<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|

@@ -22,6 +22,7 @@ constexpr float STEPS_PER_SECOND = 60, SLOWEST_STEP = 45;
 constexpr int MAX_STEPS = 2, PRESSURE_ROUNDS = 8;
 constexpr int MAX_VERTICES = 1400, MAX_TRIANGLES = 2600;
 // The renderer, twice: one frame is built while the other is drawn
+constexpr int SCENES = 2;
 constexpr size_t ARENA_BYTES = 320 * 1024;
 constexpr bool ARENA_FAST = false;
 // Edges of the squares are placed to two pixels: finer than one can see on

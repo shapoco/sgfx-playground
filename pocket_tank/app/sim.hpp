@@ -75,7 +75,7 @@ struct Sim {
     lap(0);
     moveVelocity(dt, g);
     lap(1);
-    project(iterations, lastDt > 0 ? dt / lastDt : 1.0f, 3.0f / dt);
+    project(iterations, lastDt > 0 ? dt / lastDt : 1.0f, 3.0f / dt, g, dt);
     lastDt = dt;
     lap(2);
     extend();
@@ -86,6 +86,14 @@ struct Sim {
     uint32_t bits;
     std::memcpy(&bits, &volumeNow, sizeof bits);
     if ((bits & 0x7F800000u) == 0x7F800000u || volumeNow < target * 0.3f || volumeNow > target * 1.7f) reset(target / (NX * NY * NZ)), resets++;
+  }
+
+  // Along one axis, anywhere in the water; cells per second
+  float fastest() const {
+    float v = 0;
+    for (int n = 0; n < N; n++)
+      if (phi[n] > 0) v = big(v, big(std::fabs(u[0][n]), big(std::fabs(u[1][n]), std::fabs(u[2][n]))));
+    return v;
   }
 
   // Trilinear; x, y, z in cells
@@ -165,7 +173,7 @@ struct Sim {
   }
 
   void moveVelocity(float dt, const float g[3]) {
-    const float q = 0.25f * dt;
+    const float q = 0.25f * dt, slow = FRICTION * dt;
     for (int c = 0; c < 3; c++) {
       const int a = (c + 1) % 3, b = (c + 2) % 3, dc = D[c], da = D[a], db = D[b];
       const float *const uc = u[c], *const ua = u[a], *const ub = u[b];
@@ -184,7 +192,8 @@ struct Sim {
         x[c] = lim(x[c], 1.0f, L[c] + 0.99f);
         x[a] = lim(x[a], 0.5f, L[a] + 0.5f);
         x[b] = lim(x[b], 0.5f, L[b] + 0.5f);
-        out[n] = sample(uc, x[0], x[1], x[2]) + push;
+        const float now = sample(uc, x[0], x[1], x[2]);
+        out[n] = now - lim(now, -slow, slow) + push;
       }
     }
     for (int c = 0; c < 3; c++) {
@@ -196,13 +205,24 @@ struct Sim {
     }
   }
 
+  static constexpr float AHEAD = 0.10f;    // see project()
+  static constexpr float FRICTION = 3.8f;  // cells / s^2 (0.01 m/s^2): ends the last, slow motion
+
   // The pressure outside follows from the place of the surface between two
-  // samples (ghost fluid): without it the surface would be a staircase
-  static inline float ghost(float air, float water) { return small(-air * tank::inv(big(water, 0.05f)), 10.0f); }
+  // samples (ghost fluid): without it the surface would be a staircase. (A
+  // lower limit pushes wrongly where the surface passes right by a sample,
+  // and keeps the water trembling.)
+  static inline float ghost(float air, float water) { return small(-air * tank::inv(big(water, 0.001f)), 300.0f); }
 
   // No water leaves this faster than `most`, cells per second: beyond a few cells
   // per step (violent shaking) the surface would tear and lose its volume
-  void project(int iterations, float scale, float most) {
+  void project(int iterations, float scale, float most, const float grav[3], float dt) {
+    // What the surface will have risen by at the end of the step weighs on it
+    // already now, in part. Without that the shortest waves the grid can hold
+    // (about 17 Hz) are too fast for the step: they grow by themselves, and
+    // water at rest never comes to rest. `weigh`: per side of a cell.
+    float weigh[6];
+    for (int d = 0; d < 6; d++) weigh[d] = AHEAD * dt * dt * big((d & 1) ? -grav[d >> 1] : grav[d >> 1], 0.0f);
     wets = 0;
     float *const b = rhs;
     TANK_CELLS {
@@ -210,16 +230,24 @@ struct Sim {
         p[n] = 0;
         continue;
       }
-      float g = 0;
+      float g = 0, out = 0;
       const float f = phi[n];
       const float q[6] = {phi[n - 1], phi[n + 1], phi[n - DY], phi[n + DY], phi[n - DZ], phi[n + DZ]};
+      const float v[6] = {-u[0][n], u[0][n + 1], -u[1][n], u[1][n + DY], -u[2][n], u[2][n + DZ]};
       const bool in[6] = {i > 1, i < NX, j > 1, j < NY, k > 1, k < NZ};
-      for (int d = 0; d < 6; d++)
-        if (in[d]) g += q[d] > 0 ? 1.0f : 1.0f + ghost(q[d], f);
+      for (int d = 0; d < 6; d++) {
+        if (!in[d]) continue;
+        if (q[d] > 0) {
+          g += 1.0f, out += v[d];
+        } else {
+          const float near = 1.0f + ghost(q[d], f), yields = tank::inv(1.0f + weigh[d] * near);
+          g += near * yields, out += v[d] * yields;
+        }
+      }
       p[n] *= scale;
       wet[wets] = (uint16_t)n;
       inv[wets] = g > 0 ? tank::inv(g) : 0.0f;
-      b[wets] = u[0][n] - u[0][n + 1] + u[1][n] - u[1][n + DY] + u[2][n] - u[2][n + DZ];
+      b[wets] = -out;
       wets++;
     }
     // Samples behind the walls hold 0, so the sum needs no test
@@ -237,8 +265,17 @@ struct Sim {
         const int at_[3] = {i, j, k};
         if (at_[c] == 1) continue;
         const float f1 = phi[n], f0 = phi[n - dc];
-        if (f1 > 0) uc[n] -= f0 > 0 ? p[n] - p[n - dc] : p[n] * (1 + ghost(f0, f1));
-        else if (f0 > 0) uc[n] += p[n - dc] * (1 + ghost(f1, f0));
+        if (f1 > 0) {
+          if (f0 > 0) {
+            uc[n] -= p[n] - p[n - dc];
+          } else {
+            const float near = 1.0f + ghost(f0, f1);
+            uc[n] = (uc[n] - p[n] * near) * tank::inv(1.0f + weigh[2 * c] * near);
+          }
+        } else if (f0 > 0) {
+          const float near = 1.0f + ghost(f1, f0);
+          uc[n] = (uc[n] + p[n - dc] * near) * tank::inv(1.0f + weigh[2 * c + 1] * near);
+        }
         uc[n] = lim(uc[n], -most, most);
       }
     }

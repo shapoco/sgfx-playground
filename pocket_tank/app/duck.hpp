@@ -39,11 +39,11 @@ struct Duck {
   // g: what pulls, in mm / s^2
   template <class S>
   void step(const S &sim, const Size &s, const vec3f &g, float dt) {
-    constexpr int PARTS = 4;
-    const float h = dt / PARTS;
+    constexpr int TURNS = 4;
+    const float h = dt / TURNS;
     const vec3f cells = {S::NX / (2 * s.x), S::NY / (2 * s.y), S::NZ / s.z};
     const float mm = inv(cells.x);
-    for (int part = 0; part < PARTS; part++) {
+    for (int pass = 0; pass < TURNS; pass++) {
       vec3f push = g, twist = {0, 0, 0};
       for (const Ball &b : BODY) {
         const vec3f r = turn.rotate(b.at - vec3f{0, KEEL, 0}), p = at + r;
@@ -88,16 +88,17 @@ struct Duck {
   }
 
  public:
-  // The picture. One copy for what is in the air, one for what is seen
-  // through the glass and the water, one for what is seen through the surface
-  // from above; the triangles are cut where the water begins.
+  // The picture, made in three copies one after the other: what is in the air,
+  // what is seen through the glass and the water, and what is seen through the
+  // surface from above. The triangles are cut where the water begins.
   static constexpr int POINTS = 164, FACES = 308, CUT = 120;
+  enum Part { DRY, BEHIND_GLASS, BELOW_SURFACE, PARTS };
   struct Copy {
     g3::Vertex v[POINTS + CUT];
     float in[POINTS];  // > 0: belongs to this copy
     uint16_t index[(FACES + CUT) * 3];
     int vertices, indices;
-  } copies[3];
+  } copy;
   struct Point {
     vec3f at, normal, color;
   } points[POINTS];
@@ -115,7 +116,8 @@ struct Duck {
   }
 
   template <class S>
-  void look(const S &sim, const Uniforms &u, const vec3f &toLamp, const vec3f &up) {
+  void look(const S &sim, const Uniforms &u, const vec3f &toLamp, const vec3f &up, Part part) {
+    Copy &c = copy;
     const Size &s = u.size;
     const float cx = S::NX / (2 * s.x), cy = S::NY / (2 * s.y), cz = S::NZ / s.z, mm = 2 * s.x / S::NX;
     auto phi = [&](const vec3f &p) {
@@ -130,20 +132,26 @@ struct Duck {
       // Matte: no gloss, and the light reaches softly around to the far side
       const float lamp = dot(n, toLamp) * 0.5f + 0.5f, light = 0.34f + 0.08f * n.z + 0.72f * lamp;
       const g2::Color color = packed(q.color.x * light, q.color.y * light, q.color.z * light);
-      for (Copy &c : copies) c.v[i] = {}, c.v[i].normal = {0, 0, 1}, c.v[i].color = color;
-      copies[0].v[i].position = p, copies[0].in[i] = -deep;
+      c.v[i] = {}, c.v[i].normal = {0, 0, 1}, c.v[i].color = color;
+      if (part == DRY) {
+        c.v[i].position = p, c.in[i] = -deep;
+        continue;
+      }
       float before;
       const vec3f glass = throughGlass(u, p, before);
       const float wet = phi(glass);
-      copies[1].v[i].position = u.eye + (glass - u.eye) * ((u.eye.z - before) * inv(u.eye.z));
-      copies[1].in[i] = std::min(deep, wet);
+      if (part == BEHIND_GLASS) {
+        c.v[i].position = u.eye + (glass - u.eye) * ((u.eye.z - before) * inv(u.eye.z));
+        c.in[i] = std::min(deep, wet);
+        continue;
+      }
       // Raised by a quarter of its depth, and brought along the line of sight
       // to right before the surface
       const float d = std::max(deep, 0.0f), steep = std::max(-dot(way, up), 0.0f);
-      copies[2].v[i].position = p + up * (d * (1 - 1 / WATER)) - way * (d * (1 / WATER) * inv(std::max(steep, 0.2f)) + 0.25f - 0.02f * d);
-      copies[2].in[i] = std::min(std::min(deep, -wet), (steep - 0.2f) * 10);
+      c.v[i].position = p + up * (d * (1 - 1 / WATER)) - way * (d * (1 / WATER) * inv(std::max(steep, 0.2f)) + 0.25f - 0.02f * d);
+      c.in[i] = std::min(std::min(deep, -wet), (steep - 0.2f) * 10);
     }
-    for (Copy &c : copies) cut(c);
+    cut(c);
   }
 
   // The share of the lamp's light it leaves to a place on a wall

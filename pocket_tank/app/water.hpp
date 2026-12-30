@@ -37,21 +37,21 @@ struct Water {
   struct Side {
     g3::Vertex exact[MAX_VERTICES], quick[MAX_VERTICES];
     int8_t wall[MAX_VERTICES];
-    uint16_t exactIndex[MAX_TRIANGLES * 3], quickIndex[MAX_TRIANGLES * 3];
+    uint16_t index[MAX_TRIANGLES * 3];  // exact ones from the start, quick ones from the end
     int exacts, quicks;
     void add(int a, int b, int c) {
       const bool same = wall[a] < WALLS && wall[a] == wall[b] && wall[a] == wall[c];
-      uint16_t *const o = same ? quickIndex + quicks : exactIndex + exacts;
+      uint16_t *const o = same ? index + MAX_TRIANGLES * 3 - 3 - quicks : index + exacts;
       (same ? quicks : exacts) += 3;
       o[0] = (uint16_t)a, o[1] = (uint16_t)b, o[2] = (uint16_t)c;
     }
-  } front, under;
-  Quad quads[3][MAX_TRIANGLES / 2];  // by the axis of the edge
-  g3::Vertex pane[4 * S::NX * S::NY];
-  uint16_t paneIndex[6 * S::NX * S::NY];
+  } side;
+  Quad quads[3][MAX_TRIANGLES / 3];  // by the axis of the edge
+  static constexpr int PANES = S::NY * 8;  // (neighbors are joined along a row)
+  g3::Vertex pane[4 * PANES];
+  uint16_t paneIndex[6 * PANES];
   int vertices, triangles, quadCount[3], paneVertices, paneIndices;
   bool full;
-  float hits[WALLS][MAP][MAP], weights[WALLS][MAP][MAP];
 
   void build(const S &sim, const Size &size) {
     const vec3f cell = {2 * size.x / S::NX, 2 * size.y / S::NY, size.z / S::NZ};
@@ -96,7 +96,7 @@ struct Water {
     // A quad across every edge between a wet and a dry sample
     auto quad = [&](int axis, int l0, int l1, int r0, int r1, bool flip) {
       if ((l0 | l1 | r0 | r1) < 0) return;
-      if (triangles + 2 > MAX_TRIANGLES || quadCount[axis] == MAX_TRIANGLES / 2) {
+      if (triangles + 2 > MAX_TRIANGLES || quadCount[axis] == MAX_TRIANGLES / 3) {
         full = true;
         return;
       }
@@ -118,6 +118,10 @@ struct Water {
     for (int j = 1; j <= S::NY; j++)
       for (int i = 1; i <= S::NX; i++) {
         if (sim.phi[S::at(i, j, S::NZ)] <= 0) continue;
+        if (paneVertices == 4 * PANES) {
+          full = true;
+          continue;
+        }
         const int from = i;
         auto plain = [&](int e) { return id[Z - 1][j - 1][e] < 0 && id[Z - 1][j][e] < 0; };
         while (i < S::NX && plain(i) && sim.phi[S::at(i + 1, j, S::NZ)] > 0) i++;
@@ -136,8 +140,9 @@ struct Water {
       }
   }
 
-  // The line of sight at every vertex, on both sides of the surface
-  void look(const S &sim, const Uniforms &u, const vec3f &toLamp) {
+  // The line of sight at every vertex of the surface as seen from the air, or
+  // from `below`, through the glass and the water: fills `side`
+  void look(const S &sim, const Uniforms &u, const vec3f &toLamp, bool below) {
     const Size &s = u.size;
     auto pack = [](g3::Vertex &v, const vec3f &way, float keep, float add) {
       v.uv = {way.x * DIR_UNIT, way.y * DIR_UNIT};
@@ -146,8 +151,8 @@ struct Water {
     static bool dry[MAX_VERTICES];
     for (int i = 0; i < vertices; i++) {
       const vec3f p = at[i], n = normal[i];
-      {  // from the air
-        g3::Vertex &v = front.exact[i];
+      if (!below) {  // from the air
+        g3::Vertex &v = side.exact[i];
         v.position = p, v.normal = n;
         const vec3f way = unit(p - u.eye);
         vec3f in = way;
@@ -158,11 +163,11 @@ struct Water {
         const float other = h.wall == GLASS ? roomTowards(unit(out), toLamp) : 0.75f * h.light;
         pack(v, in, 1 - mirrored, mirrored * other);
         const Hit to = trace(u, p * 0.999f, in);
-        front.wall[i] = (int8_t)to.wall, front.quick[i] = v;
-        quickVertex(front.quick[i], to, 1 - mirrored, mirrored * other);
+        side.wall[i] = (int8_t)to.wall, side.quick[i] = v;
+        quickVertex(side.quick[i], to, 1 - mirrored, mirrored * other);
       }
-      {  // from the water, through the glass
-        g3::Vertex &v = under.exact[i];
+      else {  // from the water, through the glass
+        g3::Vertex &v = side.exact[i];
         float before;
         const vec3f g = throughGlass(u, p, before);
         v.position = u.eye + (g - u.eye) * ((u.eye.z - before) * inv(u.eye.z));
@@ -176,27 +181,30 @@ struct Water {
         if (mirrored > 0.5f) out = g3::reflect(way, n);
         pack(v, out, 0.97f, 0);
         const Hit to = trace(u, p * 0.999f, out);
-        under.wall[i] = (int8_t)to.wall, under.quick[i] = v;
-        quickVertex(under.quick[i], to, 0.97f, 0);
+        side.wall[i] = (int8_t)to.wall, side.quick[i] = v;
+        quickVertex(side.quick[i], to, 0.97f, 0);
         const float gx = (g.x + s.x) * ((float)S::NX / (2 * s.x)) + 0.5f, gy = (g.y + s.y) * ((float)S::NY / (2 * s.y)) + 0.5f;
         dry[i] = S::sample(sim.phi, lim(gx, 0.5f, S::NX + 0.5f), lim(gy, 0.5f, S::NY + 0.5f), S::NZ) < -0.15f;
       }
     }
     // What appears beside the water on the glass is not seen through it
-    front.exacts = front.quicks = under.exacts = under.quicks = 0;
+    side.exacts = side.quicks = 0;
     for (int axis = 0; axis < 3; axis++)
       for (int i = 0; i < quadCount[axis]; i++) {
         const Quad &q = quads[axis][i];
-        front.add(q.l0, q.r0, q.r1), front.add(q.l0, q.r1, q.l1);
-        if (!(dry[q.l0] || dry[q.l1] || dry[q.r0] || dry[q.r1])) under.add(q.l0, q.r1, q.r0), under.add(q.l0, q.l1, q.r1);
+        if (!below) side.add(q.l0, q.r0, q.r1), side.add(q.l0, q.r1, q.l1);
+        else if (!(dry[q.l0] || dry[q.l1] || dry[q.r0] || dry[q.r1])) side.add(q.l0, q.r1, q.r0), side.add(q.l0, q.l1, q.r1);
       }
   }
 
   // The light on the walls: that of the lamp is gathered or spread by the
   // curved surface. Every quad carries its light to where its corners send it.
+  // `memory`: LIGHT_BYTES to work in
+  static constexpr size_t LIGHT_BYTES = 2 * WALLS * MAP * MAP * sizeof(float);
   template <class D>
-  void lightWalls(const LightMap &base, LightMap &out, const Uniforms &u, const vec3f &toLamp, const D &duck, bool withDuck) {
-    std::memset(hits, 0, sizeof hits), std::memset(weights, 0, sizeof weights);
+  void lightWalls(const LightMap &base, LightMap &out, const Uniforms &u, const vec3f &toLamp, const D &duck, bool withDuck, void *memory) {
+    auto *hits = (float(*)[MAP][MAP])memory, *weights = hits + WALLS;
+    std::memset(memory, 0, LIGHT_BYTES);
     const vec3f down = toLamp * -1.0f;
     static Hit to[MAX_VERTICES];
     for (int i = 0; i < vertices; i++) {

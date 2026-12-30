@@ -72,7 +72,16 @@ class Pose {
     const float dt = std::min(std::max(f.dt, 0.0f), 0.1f);
     // Between two samples of the sensor the last one holds
     if (f.imu.valid) {
-      accel_ = {f.imu.accel[0], f.imu.accel[1], f.imu.accel[2]};
+      const vec3f a = {f.imu.accel[0], f.imu.accel[1], f.imu.accel[2]};
+      // At rest the noise of the sensor would keep the water trembling (0.003 g
+      // moves it by half a millimeter): what differs less from the mean than
+      // DEAD is left out, and more is let through less that much
+      constexpr float DEAD = 0.02f;
+      if (!known_) mean_ = a;
+      mean_ = mean_ + (a - mean_) * (1 - std::exp(-dt / 0.5f));
+      const vec3f d = a - mean_;
+      const float off = std::sqrt(dot(d, d));
+      accel_ = off > DEAD ? a - d * (DEAD / off) : mean_;
       gyro_ = {f.imu.gyro[0], f.imu.gyro[1], f.imu.gyro[2]};
     }
     const float strength = std::sqrt(dot(accel_, accel_));
@@ -112,7 +121,7 @@ class Pose {
  private:
   Quat turn_ = Quat::turn({1, 0, 0}, 90 * DEG), smooth_ = turn_;  // from the board to the room; upright without a sensor
   vec3f toEye_ = {0, -1, 0};
-  vec3f accel_ = {0, 1, 0}, gyro_ = {}, bias_ = {};
+  vec3f accel_ = {0, 1, 0}, mean_ = {0, 1, 0}, gyro_ = {}, bias_ = {};
   float still_ = 0;
   bool known_ = false, held_ = false;
 };

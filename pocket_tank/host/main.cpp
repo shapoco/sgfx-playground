@@ -387,6 +387,7 @@ int main(int argc, char **argv) {
       app::Frame frame = {now, first ? 0.0f : now - prev, pointer, buttons, {}};
       app::update(frame);
       if (app::hooks.present) app::hooks.present();
+      if (app::hooks.meanwhile) app::hooks.meanwhile();
       first = false;
       prev = now;
     }

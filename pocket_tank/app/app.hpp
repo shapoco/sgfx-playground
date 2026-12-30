@@ -89,6 +89,12 @@ struct Hooks {
   // update() never overlaps draw().
   void (*present)();
 
+  // Work that core 0 does while core 1 already draws the frame that update()
+  // built; core 0 then joins the drawing. For boards that draw after update()
+  // and have no room for two copies of a scene. Not used together with
+  // present().
+  void (*meanwhile)();
+
   // The rectangle that can differ from the previous frame, columns
   // [left, right) of rows [top, bottom), which comes in as the whole screen.
   // A board that can send part of a frame draws and sends only that (some
