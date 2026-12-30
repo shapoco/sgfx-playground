@@ -14,6 +14,10 @@ Everything is drawn by the CPU, 24 rows at a time in internal RAM (the chip's PP
 panel's framebuffer), without a depth buffer of the size of the screen. Drag to turn the camera (it swings back after five seconds), tap for a
 firework.
 
+## Video
+
+[![](./video_thumb.png)](https://x.com/shapoco/status/2135973899804500306)
+
 ## What it shows
 
 | Seconds | Shot | ShapoGFX |

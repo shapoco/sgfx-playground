@@ -25,6 +25,10 @@ M5Stack CoreP4X（ESP32-P4 / 480×480 MIPI-DSI タッチパネル / 16MB Flash /
 - **天気データ**: [Open-Meteo](https://open-meteo.com/)（API キー不要、
   福岡市・JST）。15 分ごとに再取得。時刻は SNTP 同期（JST）。
 
+## 動画
+
+[![](./video_thumb.png)](https://x.com/shapoco/status/2134232398489436274)
+
 ## 重要な注意: CoreP4X 本体に Wi-Fi はありません
 
 ESP32-P4 には無線がなく、CoreP4X 本体は**有線 Ethernet（IP101GRI）内蔵**、

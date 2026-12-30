@@ -7,6 +7,10 @@ Tamagotchi Paradise (バンダイ、2025 年。Sonix SNC73410、Cortex-M3 96 MHz
 
 実機で動作を確認しています (2026-12-25)。
 
+## 動画
+
+[![](./video_thumb.png)](https://x.com/shapoco/status/2136303765787734471)
+
 ## 操作
 
 | 操作 | |

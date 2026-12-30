@@ -16,6 +16,10 @@ Raspberry Pi Pico 2 (RP2350、Cortex-M33 x2、SRAM 520 KB) で動かし、HSTX �
 
 *HDMI キャプチャで取り込んだ画面 (640x480)*
 
+## 動画
+
+[![](./video_thumb.png)](https://x.com/shapoco/status/2136748408815972723)
+
 ## 配線
 
 DVI-D のピン配置は [LcdTap](https://github.com/shapoco/lcdtap) (Pico-DVI-Sock) と同じです。

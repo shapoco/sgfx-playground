@@ -12,6 +12,10 @@
 
 シナリオは [PROMPT.md](PROMPT.md) です。
 
+## 動画
+
+[![](./video_thumb.png)](https://x.com/shapoco/status/2137461094189027579)
+
 ## 場面
 
 | 開始 (秒) | 場面 | 絵 |
