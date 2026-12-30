@@ -1,8 +1,6 @@
 # PC preview
 build_host/
 build_host.log
-# Preview pictures written beside the scripts (assets live in subdirectories)
-/*/*.png
 
 # Web builds
 /*/web/site/
