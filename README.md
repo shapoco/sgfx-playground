@@ -5,6 +5,7 @@ ShapoGFX を試すためのプレイグラウンドです。
 
 |作品|説明|
 |:---:|:---|
+|<a href="kagami_mochi"><img src="thumbnails/kagami_mochi.jpg" width="200" alt="Kagami Mochi"></a>|**[Kagami Mochi](kagami_mochi)**<br>本体を鏡餅の部品が入った箱に見立て、傾けたり振ったりして積み上げるお正月のゲーム。正しい順に積むと新年を祝う画面になる。効果音付き<br>**動作デバイス:** CoreP4X|
 |<a href="pocket_tank"><img src="thumbnails/pocket_tank.jpg" width="200" alt="Pocket Tank"></a>|**[Pocket Tank](pocket_tank)**<br>本体を小さな水槽に見立て、傾けると透明な水とゴムのアヒルが実寸・実時間で揺れる流体シミュレーション。水は屈折と全反射だけで見える<br>**動作デバイス:** CoreP4X、RP2350-Touch-LCD-2|
 |<a href="vigil"><img src="thumbnails/vigil.jpg" width="200" alt="VIGIL"></a>|**[VIGIL](vigil)**<br>朽ちた聖堂で、一人の騎士が黒い異形の群れと戦い続ける、3D アクションゲーム風のオートデモ。タップで視点を切り替えられる。効果音付き<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|
 |<a href="quantization"><img src="thumbnails/quantization.jpg" width="200" alt="Quantization"></a>|**[Quantization](quantization)**<br>サーバールームで生まれた異質な立方体が、画面、人、街、地球を順に量子化していく物語デモ。BGM 付き<br>**動作デバイス:** CoreS3/P4X、CYD (ESP32)、RP2350-Touch-LCD-2|

@@ -13,6 +13,8 @@ build/
 managed_components/
 sdkconfig
 sdkconfig.old
+# What build_release.sh makes to hand out
+build_release/
 
 # Python
 __pycache__/
