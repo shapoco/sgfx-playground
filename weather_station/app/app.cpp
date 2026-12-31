@@ -418,7 +418,8 @@ void update(const Frame &frame) {
   scene::FrameScene &fs = scenes[backIdx];
   fs.weather = weather;
   fs.net = netStatus;
-  weatherDirty = netDirty = false;
+  weatherDirty = false;
+  netDirty = false;
   {
     // Peek at the effective code to schedule flashes.
     const int code = codeOverride >= 0 ? codeOverride

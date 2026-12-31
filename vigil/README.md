@@ -41,7 +41,7 @@
 
 ```sh
 export SHAPOGFX_PATH=/path/to/shapo-gfx   # 1.36.2 で確認
-export IDF_PATH=/path/to/esp-idf          # 5.5 で確認。CYD、CoreS3、CoreP4X
+export IDF_PATH=/path/to/esp-idf          # 6.1 で確認。CYD、CoreS3、CoreP4X
 export PICO_SDK_PATH=/path/to/pico-sdk    # 2.3 以降。RP2350-Touch-LCD-2
 
 ./preview.sh -x "view 1" -t 20 out.png     # PC で 20 秒の絵を書き出す (音は出ない)

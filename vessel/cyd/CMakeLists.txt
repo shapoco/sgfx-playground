@@ -1,6 +1,6 @@
 # VESSEL for the Cheap Yellow Display (ESP32-2432S028R: ESP32,
 # 4 MB flash, no PSRAM, 320x240 SPI panel in landscape, resistive touch).
-# ESP-IDF 5.5. See README.md.
+# ESP-IDF 6.1. See README.md.
 #
 #   ../preview.sh       # the picture as a PNG file, on the PC
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build

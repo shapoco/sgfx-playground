@@ -35,7 +35,7 @@ firework.
 
 ```sh
 export SHAPOGFX_PATH=/path/to/shapo-gfx   # a clone of the library, 1.32.0 or newer
-export IDF_PATH=/path/to/esp-idf          # 5.5.4, for the firmware only
+export IDF_PATH=/path/to/esp-idf          # 6.1, for the firmware only
 
 ./preview.sh -t 20 out.png                # the picture at 20 seconds, on the PC
 tools/shots.sh out.png 4 8 20 30 50 70    # several seconds side by side, four per row (after preview.sh)

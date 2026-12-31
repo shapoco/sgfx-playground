@@ -1,5 +1,5 @@
 # Weather station for the M5Stack CoreP4X: a ShapoGFX application (ESP32-P4,
-# 480x480 MIPI-DSI, touch, Ethernet or Wi-Fi). ESP-IDF 5.5. See ../README.md.
+# 480x480 MIPI-DSI, touch, Ethernet or Wi-Fi). ESP-IDF 6.1. See ../README.md.
 #
 #   ../preview.sh       # the picture as a PNG file, on the PC
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build

@@ -5,4 +5,4 @@ dependencies:
   # those internals.
   m5stack/m5gfx: "0.3.1"
   m5stack/m5unified: "0.3.1"
-  idf: ">=5.5"
+  idf: ">=6.1"

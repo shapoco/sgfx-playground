@@ -35,9 +35,9 @@ CONFIG_ESP_TASK_WDT_INIT=n
 # a custom partition table gives more of the 16 MB flash)
 CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
 
-# With ESP-IDF 5.5.7 the bootloader for chip revision v3.1 and later is 304
-# bytes larger than the 24 KB before the partition table; without its info
-# messages it fits
+# The bootloader of ESP-IDF 6.1.1 for chip revision v3.1 and later leaves only
+# 400 bytes of the 24 KB before the partition table (that of 5.5.7 did not
+# fit); without its info messages 2.7 KB
 CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
 
 # ShapoGFX: the strips are RGB565_SWAPPED (the byte order the panel takes);

@@ -3,9 +3,8 @@
 # Configuration checked on the real board.
 CONFIG_IDF_TARGET="esp32p4"
 # The CoreP4X carries ESP32-P4 silicon revision v3.x (v3.2 seen in the
-# field). This needs ESP-IDF >= 5.5.4: 5.5.1 has no rev3 support and
-# produces an image the ROM refuses on a v3.x chip (black screen, no USB
-# serial). Verify after building that the generated sdkconfig has
+# field). An image for revisions below v3 is refused by the ROM of a v3.x
+# chip (black screen, no USB serial). Verify after building that the generated sdkconfig has
 # CONFIG_ESP32P4_REV_MIN_FULL=300.
 CONFIG_ESP32P4_REV_MIN_300=y
 CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_400=y
@@ -58,9 +57,6 @@ CONFIG_ESP_TASK_WDT_INIT=n
 CONFIG_SHAPOGFX_FORMAT_GRAY1=n
 CONFIG_SHAPOGFX_FORMAT_RGB444=n
 CONFIG_SHAPOGFX3D_SHADER=n
-# Note: the PIE row kernels need a riscv32-esp-elf binutils newer than
-# the one shipped with ESP-IDF 5.5.1; use ESP-IDF >= 5.5.4 (this demo
-# is built with v5.5.7).
 
 # Custom partition table: the rev3
 # bootloader is too large for the default partition-table offset

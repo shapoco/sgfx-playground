@@ -33,6 +33,7 @@
 #include "driver/gpio.h"
 #include "esp_crt_bundle.h"
 #include "esp_eth.h"
+#include "esp_eth_phy_ip101.h"
 #include "esp_event.h"
 #include "esp_hosted.h"
 #include "esp_http_client.h"
@@ -180,13 +181,13 @@ bool startEthernet() {
   eth_phy_config_t phyCfg = ETH_PHY_DEFAULT_CONFIG();
   phyCfg.phy_addr = 1;
   phyCfg.reset_gpio_num = 52;
-  // Not ETH_ESP32_EMAC_DEFAULT_CONFIG(): for the ESP32-P4, ESP-IDF 5.5.4 lists
+  // Not ETH_ESP32_EMAC_DEFAULT_CONFIG(): for the ESP32-P4, ESP-IDF 5.5.4 listed
   // its members out of declaration order, which C++ rejects. The same values:
   eth_esp32_emac_config_t emacCfg = {};
   emacCfg.interface = EMAC_DATA_INTERFACE_RMII;
   emacCfg.dma_burst_len = ETH_DMA_BURST_LEN_32;
   emacCfg.clock_config_out_in.rmii.clock_mode = EMAC_CLK_EXT_IN;
-  emacCfg.clock_config_out_in.rmii.clock_gpio = (emac_rmii_clock_gpio_t)-1;
+  emacCfg.clock_config_out_in.rmii.clock_gpio = -1;
   emacCfg.smi_gpio.mdc_num = 31;
   emacCfg.smi_gpio.mdio_num = 36;
   emacCfg.clock_config.rmii.clock_mode = EMAC_CLK_EXT_IN;

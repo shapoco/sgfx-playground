@@ -2,10 +2,9 @@
 # After changing this file delete sdkconfig, or the change is not seen.
 CONFIG_IDF_TARGET="esp32p4"
 # The CoreP4X carries ESP32-P4 silicon revision v3.x (v3.2 seen in the
-# field; the factory demo sets the same). This needs ESP-IDF >= 5.5.4:
-# 5.5.1 has no rev3 support, silently drops this line, and produces a
-# rev<=1.99 image whose bootloader the ROM refuses on a v3.x chip
-# (black screen, no USB serial). Verify after building that the
+# field; the factory demo sets the same). An image for
+# revisions below v3 is refused by the ROM of a v3.x chip (black screen,
+# no USB serial). Verify after building that the
 # generated sdkconfig has CONFIG_ESP32P4_REV_MIN_FULL=300.
 CONFIG_ESP32P4_REV_MIN_300=y
 CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_400=y
@@ -52,11 +51,6 @@ CONFIG_ESP_TASK_WDT_INIT=n
 # ../host/CMakeLists.txt, which builds the preview with the same options.
 CONFIG_SHAPOGFX_FORMAT_GRAY1=n
 CONFIG_SHAPOGFX_FORMAT_RGB444=n
-# Note: the PIE row kernels need a riscv32-esp-elf binutils newer than the
-# esp-14.2.0_20241119 shipped with ESP-IDF 5.5.1 (it rejects the
-# vldbc.16.ip offset of 2); the toolchain bundled with ESP-IDF >= 5.5.4
-# (esp-14.2.0_20260121) assembles them. With an older toolchain, add
-# CONFIG_SHAPOGFX_PIE=n here to use the portable code.
 
 # Custom partition table: 6 MB factory app (M5Unified + ESP-Hosted
 # Wi-Fi + TLS do not fit the 1.5 MB single-app-large partition).

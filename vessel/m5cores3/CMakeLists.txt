@@ -1,5 +1,5 @@
 # VESSEL for the M5Stack CoreS3 (ESP32-S3, 320x240 SPI panel,
-# touch). ESP-IDF 5.5. See README.md.
+# touch). ESP-IDF 6.1. See README.md.
 #
 #   ../preview.sh       # the picture as a PNG file, on the PC
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build

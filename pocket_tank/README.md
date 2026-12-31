@@ -61,7 +61,7 @@ RP2350 は PSRAM がないので、頂点や描画用のメモリを使い回し
 
 ```sh
 export SHAPOGFX_PATH=/path/to/shapo-gfx   # 1.36 で確認
-export IDF_PATH=/path/to/esp-idf          # CoreP4X。v5.5.4 で確認
+export IDF_PATH=/path/to/esp-idf          # CoreP4X。v6.1.1 で確認
 export PICO_SDK_PATH=/path/to/pico-sdk    # RP2350。2.3 以降
 
 ./preview.sh -x "pose 60 25" -x face -t 4 out.png  # PC で絵を書き出す

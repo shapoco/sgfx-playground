@@ -7,4 +7,4 @@ dependencies:
   # builds what was checked. Bump deliberately.
   m5stack/m5gfx: "0.2.36"
   m5stack/m5unified: "0.2.23"
-  idf: ">=5.5"
+  idf: ">=6.1"

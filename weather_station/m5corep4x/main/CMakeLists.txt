@@ -7,6 +7,6 @@ idf_component_register(
     SRC_DIRS "." "../../app"
     INCLUDE_DIRS ".." "../../app"
     PRIV_REQUIRES board shapo-gfx esp_wifi esp_eth esp_netif esp_event
-        esp_http_client esp_http_server esp-tls nvs_flash json driver
+        esp_http_client esp_http_server esp-tls nvs_flash driver
         esp_hosted lwip
 )

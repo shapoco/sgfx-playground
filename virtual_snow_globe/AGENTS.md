@@ -12,8 +12,8 @@ real board; see those projects' AGENTS.md for the full story.
 
 ## Essentials (proven configuration)
 
-- **ESP-IDF v5.5.7** (`~/esp/esp-idf-5.5.7`). 5.5.1 has no ESP32-P4
-  rev3 support and produces an image the board refuses to boot.
+- **ESP-IDF 6.1** (built with v6.1.1). An image for chip revisions
+  below v3 does not boot on the board.
   `CONFIG_ESP32P4_REV_MIN_300=y`; verify `REV_MIN_FULL=300` /
   `REV_MAX_FULL=399` in the generated sdkconfig and image headers.
 - Partition table at 0x9000, factory app at 0x10000 (6 MB).
@@ -93,7 +93,7 @@ real board; see those projects' AGENTS.md for the full story.
 2. `./preview.sh -t 2.0 previews/front.png` and **open the PNG**.
    Tilts: `-x 'pose 0 25'`, `-x 'pose -20 0'`; snow animation:
    `-n 4 -i 0.45 -g 4`.
-3. `m5corep4x/build.sh` (ESP-IDF v5.5.7, `SHAPOGFX_PATH` set); merge with
+3. `m5corep4x/build.sh` (ESP-IDF 6.1, `SHAPOGFX_PATH` set); merge with
    esptool `merge_bin` at the partition offsets into `dist/`.
 4. If no board is attached, say the firmware was built but not run.
    First field log should check: `board: IMU ...` type line, accel

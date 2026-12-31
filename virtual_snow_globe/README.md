@@ -53,7 +53,7 @@ IMUはM5Unifiedの変換後座標（画面正面から見て +X 右、+Y 上、+
 ## 必要なもの
 
 - M5Stack CoreP4X（ESP32-P4 rev v3.x で確認済みの構成）
-- ESP-IDF **v5.5.4以降**（v5.5.7で開発。v5.5.4でもビルドできることを確認。5.5.1はESP32-P4 rev3非対応で起動しません）
+- ESP-IDF **6.1**（v6.1.1でビルド）
 - [ShapoGFX](https://github.com/shapoco/shapo-gfx) 1.27.0以降
   （環境変数 `SHAPOGFX_PATH` にクローンのパスを指定）
 - M5GFX / M5Unified 0.3.1（`m5corep4x/components/board/idf_component.yml` で固定）

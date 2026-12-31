@@ -6,4 +6,7 @@ dependencies:
   # firmware the module ships with.
   espressif/esp_wifi_remote: "1.4.0"
   espressif/esp_hosted: "2.12.9"
-  idf: ">=5.5"
+  # Not part of ESP-IDF any more since 6.0
+  espressif/cjson: "1.7.19~2"
+  espressif/ip101: "1.1.0"
+  idf: ">=6.1"

@@ -9,6 +9,7 @@
 > Wi-Fi 初期化を遅延・非致命化しています。
 > その後、このリポジトリに移す際に ESP-IDF v5.5.4 でもビルドできるように
 > し、内蔵 RAM の不足で画面が出ない問題などを修正しました。
+> 2026-12-31 に ESP-IDF 6.1 へ移行し、5.5 では動かなくなりました。
 
 M5Stack CoreP4X（ESP32-P4 / 480×480 MIPI-DSI タッチパネル / 16MB Flash /
 32MB PSRAM）で動く、[ShapoGFX](https://github.com/shapoco/shapo-gfx) 製の
@@ -106,14 +107,12 @@ ESP-Hosted 経由）が必要です。本ファームウェアは両対応です
 
 ## ビルド方法
 
-ESP-IDF **5.5.4 以降**（v5.5.4 で動作確認。5.5.1 は ESP32-P4
-リビジョン v3.x 非対応で、起動しないイメージになります）と
-ShapoGFX のクローンが必要です。
+ESP-IDF **6.1**（v6.1.1 でビルド）と ShapoGFX のクローンが必要です。
 
 ```sh
 git clone https://github.com/shapoco/shapo-gfx.git
 export SHAPOGFX_PATH=$PWD/shapo-gfx
-# ESP-IDF 5.5 を ~/esp/esp-idf に用意（または IDF_PATH を設定）
+# ESP-IDF 6.1 を ~/esp/esp-idf に用意（または IDF_PATH を設定）
 m5corep4x/build.sh             # ファームウェアをビルド
 m5corep4x/run.sh [PORT]        # ビルドして書き込み
 m5corep4x/monitor.sh [PORT]    # シリアルログとコマンド入力
@@ -123,18 +122,14 @@ make -C web serve   # ブラウザ版（要 Emscripten）: http://localhost:8000
 ```
 
 初回ビルド時に ESP Component Registry から M5GFX / M5Unified（0.3.1 固定）と
-esp_wifi_remote 1.4.0 / esp_hosted 2.12.9（M5Stack 工場デモと同版）を取得
+esp_wifi_remote 1.4.0 / esp_hosted 2.12.9（M5Stack 工場デモと同版）、
+ESP-IDF 6 で本体から外れた cJSON と IP101（Ethernet PHY）のドライバを取得
 します。日本語フォントは生成済みヘッダ（`app/model/font_jp.hpp`）を同梱して
 いるので通常は再生成不要です。再生成は `./make_models.sh`
 （Noto Sans CJK JP Bold サブセット、SIL OFL 1.1）。
 
-> **ツールチェーン注意**: ESP-IDF 5.5.1 では (1) ESP32-P4 リビジョン
-> v3.x 対応が無く CoreP4X（v3.2）で起動しないイメージになる、
-> (2) 同梱 riscv32-esp-elf（esp-14.2.0_20241119）が ShapoGFX の PIE
-> 行カーネルをアセンブルできない、(3) CPU 400MHz / PSRAM 200MHz の
-> 設定が効かない、という問題があります。ESP-IDF v5.5.4 以降
-> （同梱ツールチェーン esp-14.2.0_20260121）を使ってください。ビルド後は
-> 生成 `m5corep4x/sdkconfig` に `CONFIG_ESP32P4_REV_MIN_FULL=300` /
+> **チップリビジョン注意**: v3 未満向けのイメージは CoreP4X（v3.2）では
+> 起動しません。ビルド後は生成 `m5corep4x/sdkconfig` に `CONFIG_ESP32P4_REV_MIN_FULL=300` /
 > `CONFIG_ESP32P4_REV_MAX_FULL=399` があることを必ず確認してください。
 
 ## 構成

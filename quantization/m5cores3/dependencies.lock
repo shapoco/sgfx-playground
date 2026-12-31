@@ -2,7 +2,7 @@ dependencies:
   idf:
     source:
       type: idf
-    version: 5.5.4
+    version: 6.1.1
   m5stack/m5gfx:
     component_hash: e97781f48f14c6c65b90ba7cfe27deb3ff7eae8ec61a60040ab3615d166c82f4
     dependencies: []
@@ -25,6 +25,6 @@ direct_dependencies:
 - idf
 - m5stack/m5gfx
 - m5stack/m5unified
-manifest_hash: 34fb1078dedeb0a9bfc66f5469b41d78b1ab1f63bfdbd9df56a7d22feab160c3
+manifest_hash: 3238628adbfdb7cc9b09b2157abde03b765554c48cd5c8484f0367e0bc894128
 target: esp32s3
-version: 2.0.0
+version: 3.0.0

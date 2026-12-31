@@ -1,5 +1,5 @@
 # Midnight Carousel for the M5Stack CoreP4X (ESP32-P4, 480x480 MIPI-DSI, touch).
-# ESP-IDF 5.5.
+# ESP-IDF 6.1.
 #
 #   ./build.sh          # or: source $IDF_PATH/export.sh; idf.py build
 #   ./run.sh [PORT]     # build and flash

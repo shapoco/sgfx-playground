@@ -1,9 +1,7 @@
 # Working in this project (for coding agents)
 
 The **Fukuoka weather station** for the M5Stack CoreP4X (ESP32-P4, 480x480
-touch panel, 32 MB PSRAM), ESP-IDF 5.5.4+ (v2 built with v5.5.7; 5.5.1
-has no ESP32-P4 rev3 support and produces an image the CoreP4X's v3.2
-chip refuses to boot), built with ShapoGFX. The background is
+touch panel, 32 MB PSRAM), ESP-IDF 6.1 (built with 6.1.1), built with ShapoGFX. The background is
 a real-time 3D meadow at grass height (distant shaded hills, thousands of
 individual grass blades, weather/time-of-day driven sky, clouds and
 precipitation); the foreground is Fukuoka City weather from Open-Meteo in
