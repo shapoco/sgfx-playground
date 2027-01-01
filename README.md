@@ -1,6 +1,6 @@
 # ShapoGFX Playground
 
-ShapoGFX を試すためのプレイグラウンドです。
+[ShapoGFX](https://github.com/shapoco/shapo-gfx/) を試すためのプレイグラウンドです。
 継続的な保守は保証されません。
 
 |作品|説明|
