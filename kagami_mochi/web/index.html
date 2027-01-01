@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJ53WNQ22G"></script>
+<script>
+  var remoteHost = window.location.hostname;
+  if (remoteHost == "localhost") {
+    console.log(`Google Analytics disabled on: '${remoteHost}'`);
+  }
+  else {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KJ53WNQ22G');
+  }
+</script>
+
 <title>鏡餅</title>
 <meta name="description" content="スマホは鏡餅の部品が入った箱です。傾けて、振って、正しく積み上げてください。">
 <meta name="theme-color" content="#1c1c1e">
