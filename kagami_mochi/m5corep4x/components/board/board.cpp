@@ -7,9 +7,11 @@
 #include <driver/usb_serial_jtag.h>
 #include <driver/usb_serial_jtag_vfs.h>
 #include <esp_heap_caps.h>
+#include <esp_memory_utils.h>
 #include <esp_timer.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+#include <hal/cache_ll.h>
 
 #include <algorithm>
 #include <atomic>
@@ -22,6 +24,18 @@ namespace board {
 namespace g2 = shapoco::gfx2d;
 
 namespace {
+
+// Works around a hardware fault of the ESP32-P4 that ESP-IDF 6.1.1 runs into
+// (https://github.com/espressif/esp-idf/issues/19369). cache_hal_init() sets
+// the arbitration of the L1 data cache to 2; a core that spins on one address
+// can then starve the other core until its access ends in a "Store access
+// fault", mostly at boot while the stacks of the first tasks are filled. 0 is
+// the setting that Espressif calls safe. A constructor, because it has to be
+// set before the scheduler starts. Can go once ESP-IDF has the fix.
+__attribute__((constructor(101))) void fixCacheArbitration() {
+  cache_ll_preload_set_strategy(1, CACHE_TYPE_DATA, CACHE_LL_ID_ALL,
+                                CACHE_LL_PRELOAD_UNTIL_FETCH_DONE);
+}
 
 // Of each core's 2D context: the state stack and the scratch memory of
 // polygons, rounded rectangles and antialiased shapes
@@ -247,6 +261,12 @@ void *alloc(size_t bytes, bool internal) {
   for (int i = 0; i < 2 && !p; i++, internal = !internal) {
     p = heap_caps_aligned_alloc(
         16, bytes, (internal ? MALLOC_CAP_INTERNAL : MALLOC_CAP_SPIRAM) | MALLOC_CAP_8BIT);
+    // When the SRAM is used up, ESP-IDF hands out the LP SRAM as internal RAM:
+    // over 20 times slower to read than the SRAM or cached PSRAM
+    if (p && internal && !esp_ptr_in_dram(p)) {
+      heap_caps_free(p);
+      p = nullptr;
+    }
     if (p) {
       std::printf("board: %u bytes in %s\n", (unsigned)bytes, internal ? "internal RAM" : "PSRAM");
     }
