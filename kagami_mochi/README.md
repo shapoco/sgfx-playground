@@ -7,6 +7,8 @@ M5Stack CoreP4X を、鏡餅の部品が入った箱に見立てるデモです�
 
 *PC プレビューの画像です。*
 
+スマホや PC のブラウザで遊べる Web 版もあります: <https://shapoco.github.io/sgfx-playground/kagami_mochi/>
+
 ## 操作
 
 - **傾ける、振る**: 部品が箱の中を動き、壁や他の部品に当たって音を立てます。
@@ -30,6 +32,13 @@ M5Stack CoreP4X を、鏡餅の部品が入った箱に見立てるデモです�
 `set` でよく使うのは、磁石の強さ `pull`、届く距離 `reach` (cm)、外れにくさ `firm` と `hold`、
 外れやすくなり始める振りの強さ `calm` と最も外れやすくなる強さ `wild` (g) です。既定値は `app/sim.hpp` の `Tuning` にあります。
 
+### Web 版
+
+- **スマホ**: 「はじめる」を押してセンサーの使用を許可すると、本体を傾けたり振ったりして遊べます。
+  センサーは HTTPS (または localhost) のページでだけ使えます。
+- **PC、センサーを使えないとき**: 箱をドラッグして振ります。PC ではホイールか左右のキーで傾けられます。
+- URL に `?x=make+0` のように付けると、上の表のコマンドを開始時に実行します。`?x=set+wild+3.5&x=set+pull+4000` のように複数付けられます。
+
 ## 仕組み
 
 - **動き** (`app/sim.cpp`): 部品は角の丸い凸形状を組み合わせた剛体で、毎秒 240 回計算します。つながった部品は 1 つの剛体になります。
@@ -39,6 +48,8 @@ M5Stack CoreP4X を、鏡餅の部品が入った箱に見立てるデモです�
 - **光と影** (`app/look.cpp`): 空の部屋の明るさは前もって計算してあります。部品は球の集まりとみなし、壁や他の部品に届く光をどれだけ遮るかを毎フレーム計算します。
 - **部品** (`assets/`): 形と表面の模様は Python と Blender で作ります。テクセルは明るさ、色番号、表面の傾きを持ち、スパンシェーダーで照らします。
 - **完成の画面** (`app/party.cpp`): 光線と文字と紙吹雪を描きます。壁は見えませんが、そこにあるままです。
+- **Web 版** (`web/`): `app/` を WebAssembly にしたものです。センサー、音の再生、ドラッグの動きは `kagami.js` が受け持ちます。
+  加速度の符号は機種によって逆なので、端末の向きの情報と比べて判定します。
 - **音** (`app/sfx.cpp`、`assets/make_sounds.py`): すべて計算で合成したものです。
 
 ## ビルド
@@ -50,6 +61,9 @@ export IDF_PATH=/path/to/esp-idf          # v6.1.1 で確認
 ./preview.sh -x "make 0" -t 4 out.png     # PC で絵を書き出す
 ./test.sh                                 # 動きの試験
 ./make_models.sh                          # app/model/ を作り直す (Blender 4.0 が必要)
+
+web/build.sh                              # Web 版を ../docs/kagami_mochi/ に作る (Emscripten が必要)
+../launch_web_server.sh                   # Web 版を http://localhost:53380/kagami_mochi/ で見る
 
 cd m5corep4x
 ./run.sh [PORT]                           # ビルドして書き込む

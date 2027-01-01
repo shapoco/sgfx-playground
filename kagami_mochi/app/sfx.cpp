@@ -83,6 +83,24 @@ void hit(int part, float speed, bool wall) {
   play(s, (wall ? 0.95f : 0.50f) * std::pow(k, 0.65f), (0.96f + 0.10f * k) * chance(0.96f, 1.04f));
 }
 
+int decode(Sound s, int16_t *out, int most) {
+  Voice v;
+  v.begin({(uint8_t)s, 256, 4096});
+  if (!out) return (int)v.length;
+  int n = 0;
+  while (n < most && v.next()) out[n++] = (int16_t)v.predicted;
+  return n;
+}
+
+bool take(Cue &cue) {
+  const unsigned r = read.load(std::memory_order_relaxed);
+  if (r == written.load(std::memory_order_acquire)) return false;
+  const Order o = orders[r % RING];
+  read.store(r + 1, std::memory_order_release);
+  cue = {(Sound)o.sound, (float)o.volume / 256, (float)o.step / 4096};
+  return true;
+}
+
 void mix(int16_t *out, int n) {
   for (unsigned r = read.load(std::memory_order_relaxed); r != written.load(std::memory_order_acquire); r++) {
     const Order o = orders[r % RING];

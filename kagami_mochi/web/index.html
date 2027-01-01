@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鏡餅</title>
+<meta name="description" content="スマホは鏡餅の部品が入った箱です。傾けて、振って、正しく積み上げてください。">
+<meta name="theme-color" content="#1c1c1e">
+<meta property="og:title" content="鏡餅">
+<meta property="og:description" content="スマホは鏡餅の部品が入った箱です。傾けて、振って、正しく積み上げてください。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shapoco.github.io/sgfx-playground/kagami_mochi/">
+<meta property="og:image" content="https://shapoco.github.io/sgfx-playground/kagami_mochi/ogp.jpg">
+<meta name="twitter:card" content="summary">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1c1e; color: #f2efe8;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+  body { touch-action: none; }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; }
+  #box { display: block; width: min(100vw, 100vh); width: min(100vw, 100dvh); aspect-ratio: 1; will-change: transform; }
+  .drag #box { cursor: grab; }
+  .drag.held #box { cursor: grabbing; }
+  #hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
+    width: max-content; max-width: calc(100vw - 64px); box-sizing: border-box; border-radius: 20px; background: #000b;
+    font-size: 13px; line-height: 1.6; padding: 8px 18px; text-wrap: balance; word-break: auto-phrase; pointer-events: none; }
+  #tools { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); display: flex; gap: 8px; }
+  #hint:empty { display: none; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+  #tools button { font-size: 13px; min-height: 40px; padding: 0 14px; border-radius: 20px; background: #000a; }
+  #cover { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 24px; text-align: center; background: #141416c8; overflow: auto; }
+  #cover h1 { font-family: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif; font-size: 52px; letter-spacing: .12em; margin: 0 0 0 .12em; }
+  #cover p { margin: 0; line-height: 1.9; font-size: 15px; max-width: 26em; text-wrap: balance; word-break: auto-phrase; }
+  #cover .small { font-size: 12px; color: #f2efe8b0; }
+  #start { font-size: 19px; font-weight: bold; min-width: 210px; min-height: 58px; border-radius: 29px; background: #b8101c; color: #fff6dc; }
+  #start:disabled { background: #555; color: #ccc; cursor: default; }
+  button:focus-visible { outline: 3px solid #f0c04a; outline-offset: 2px; }
+  .playing #cover, body:not(.playing) #tools, body:not(.playing) #hint { display: none; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="box" width="480" height="480" aria-label="鏡餅の部品が入った箱"></canvas></div>
+<div id="hint" role="status"></div>
+<div id="tools"><button id="again">やり直す</button><button id="sound" aria-pressed="true">音 オン</button></div>
+<div id="cover">
+  <h1>鏡餅</h1>
+  <p id="how"></p>
+  <p>三方 → 大きい餅 → 小さい餅 → ダイダイ の順に積めば完成です。間違えたら、強く振ると外れます。</p>
+  <button id="start" disabled>読み込み中</button>
+  <p class="small" id="note"></p>
+</div>
+<script src="kagami.js"></script>
+</body>
+</html>

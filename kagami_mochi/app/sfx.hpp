@@ -18,6 +18,15 @@ void hit(int part, float speed, bool wall);
 void setVolume(float v);
 void mix(int16_t *out, int n);
 
+// For a platform that mixes itself (the web page): the sounds as recorded, and
+// instead of mix() what play() asked for, one after the other
+int decode(Sound s, int16_t *out, int most);  // returns the samples; out may be nullptr
+struct Cue {
+  Sound sound;
+  float volume, pitch;
+};
+bool take(Cue &cue);
+
 }  // namespace kagami::sfx
 
 #endif
