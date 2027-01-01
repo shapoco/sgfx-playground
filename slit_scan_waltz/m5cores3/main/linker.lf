@@ -1,0 +1,6 @@
+# The scenes are built anew for every band of rows: that code runs as often as
+# the renderer's, and through the cache for the flash the two would push each other out.
+[mapping:slit_scan_waltz]
+archive: libmain.a
+entries:
+    app (noflash_text)
